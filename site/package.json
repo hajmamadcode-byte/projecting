@@ -1,0 +1,46 @@
+{
+  "name": "site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/build-php-runtime.mjs && prisma generate && next build",
+    "build:php": "node scripts/build-php-runtime.mjs",
+    "predev": "node scripts/build-php-runtime.mjs",
+    "start": "next start",
+    "lint": "eslint",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "node prisma/seed.mjs",
+    "db:reset": "prisma db push --force-reset && node prisma/seed.mjs"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@php-wasm/web": "^3.1.66",
+    "@prisma/client": "^6.19.3",
+    "@types/prismjs": "^1.26.6",
+    "bcryptjs": "^3.0.3",
+    "framer-motion": "^14.14.0",
+    "jose": "^6.2.18",
+    "lucide-react": "^1.81.0",
+    "next": "16.4.6",
+    "next-themes": "^0.4.6",
+    "prisma": "^6.19.3",
+    "prismjs": "^1.30.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

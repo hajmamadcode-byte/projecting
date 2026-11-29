@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+.env
+npm-debug.log
+prisma/dev.db
+data
+README.md

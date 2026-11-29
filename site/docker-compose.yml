@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    container_name: arman-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "file:./dev.db"
+      AUTH_SECRET: "${AUTH_SECRET:-change-me-to-a-long-random-secret-32chars}"
+      NODE_ENV: "production"
+    volumes:
+      # ماندگاری دیتابیس روی دیسک (برای SQLite)
+      - ./data:/app/prisma

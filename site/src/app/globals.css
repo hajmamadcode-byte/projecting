@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* فعال‌سازی حالت تاریک بر اساس کلاس .dark روی html */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   توکن‌های رنگی و طراحی (Design Tokens)
+   پالت: بنفش/سرخابی لوکس + طلایی + پس‌زمینه‌های عمیق
+--------------------------------------------------------------------------- */
+:root {
+  --background: #f7f6fb;
+  --foreground: #14121f;
+
+  --card: #ffffff;
+  --card-foreground: #14121f;
+  --muted: #eceaf3;
+  --muted-foreground: #615d73;
+
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --accent: #db2777;
+  --gold: #f59e0b;
+
+  --border: #e4e0ef;
+  --ring: #7c3aed;
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --shadow-color: 220 40% 20%;
+}
+
+.dark {
+  --background: #07060d;
+  --foreground: #f2f0fa;
+
+  --card: #100e1a;
+  --card-foreground: #f2f0fa;
+  --muted: #1a1728;
+  --muted-foreground: #a29dbb;
+
+  --primary: #a855f7;
+  --primary-foreground: #0a0612;
+  --accent: #f472b6;
+  --gold: #fbbf24;
+
+  --border: #241f38;
+  --ring: #a855f7;
+
+  --glass-bg: rgba(20, 16, 34, 0.55);
+  --glass-border: rgba(168, 85, 247, 0.18);
+  --shadow-color: 260 80% 4%;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-4xl: 2rem;
+
+  /* انیمیشن‌های پایه */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-aurora: aurora 18s ease infinite;
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   استایل پایه
+--------------------------------------------------------------------------- */
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-vazir), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* اسکرول‌بار سفارشی */
+::selection {
+  background: color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--primary), var(--accent));
+  border-radius: 999px;
+  border: 2px solid var(--background);
+}
+
+/* ---------------------------------------------------------------------------
+   کلاس‌های کمکی (Utilities) — شیشه‌ای، گرادیان، درخشش
+--------------------------------------------------------------------------- */
+@utility glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+@utility text-gradient {
+  background: linear-gradient(
+    120deg,
+    var(--primary) 0%,
+    var(--accent) 45%,
+    var(--gold) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 44px 44px;
+}
+
+@utility glow-primary {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 40%, transparent),
+    0 18px 60px -12px color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+   کی‌فریم‌ها
+--------------------------------------------------------------------------- */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translate(6%, -4%) rotate(120deg) scale(1.15);
+  }
+  66% {
+    transform: translate(-5%, 5%) rotate(240deg) scale(0.95);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* احترام به کاهش حرکت */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* بهینه‌سازی لمس و موبایل */
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+@media (pointer: coarse) {
+  button,
+  [role="button"] {
+    min-height: 40px;
+  }
+}
+/* اسکرول نرم و بدون پرش در iOS */
+* {
+  -webkit-overflow-scrolling: touch;
+}

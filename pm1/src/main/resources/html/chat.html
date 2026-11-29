@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><link rel="icon" href="data:,">
+<title>مدار • پیام‌رسان سازنده سرور</title>
+<!-- Tailwind is optional enhancement; all critical layout is local and works offline. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@font-face{font-family:Vazirmatn;src:url('/fonts/vazirmatn.ttf') format('truetype');font-display:swap}
+:root{color-scheme:dark;--bg:#0a1020;--panel:#111a2b;--line:#263249;--text:#edf3ff;--muted:#8e9fb9;--accent:#6ce5c4;--bubble:#1b2c3e}
+body.light{color-scheme:light;--bg:#eef3fa;--panel:#fff;--line:#d8e2ef;--text:#172b42;--muted:#5a718b;--accent:#087d6c;--bubble:#e3f5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Vazirmatn,sans-serif;height:100dvh;overflow:hidden;background-image:radial-gradient(ellipse at 10% 5%,#3e8c7820,transparent 50%)}button,input,select{font:inherit}button{cursor:pointer;transition:all .2s}button:hover{filter:brightness(1.15);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1550px;margin:auto;height:100%;padding:24px;gap:20px}.sidebar,.main{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 70px #0002}.sidebar{display:flex;flex-direction:column;padding:25px 20px;gap:23px}.brand{display:flex;gap:12px;align-items:center}.logo{background:linear-gradient(135deg,#76edcd,#69aee5);color:#10342f;border-radius:16px;padding:10px 15px;font-size:26px;font-weight:900;box-shadow:0 0 35px #6ce5c424}.brand h1{font-size:23px;margin:0}.muted{color:var(--muted);font-size:12px;line-height:1.9}.eyebrow{color:var(--accent);font:10px monospace;letter-spacing:2px}.section-title{font-size:11px;color:var(--muted);margin-bottom:12px}.rooms{display:grid;gap:8px}.room{background:transparent;border:1px solid transparent;color:var(--muted);text-align:right;border-radius:12px;padding:13px;display:flex;justify-content:space-between}.room.active{background:#6ce5c412;color:var(--accent);border-color:#6ce5c430}.room small{opacity:.5}.online{flex:1;overflow:auto;min-height:50px}.person{display:flex;gap:10px;align-items:center;padding:8px 0}.avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:var(--bubble)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px #6ce5c470}.profile{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px}input,select{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:11px;min-width:0;width:100%}.profile-row{display:flex;gap:8px}.profile-row select{width:70px}.btn{border:1px solid var(--line);background:var(--bg);color:var(--text);padding:10px 14px;border-radius:12px}.accent{background:linear-gradient(135deg,#77e9cb,#51cbb1);color:#103a31;border:0;font-weight:700}.main{display:flex;flex-direction:column;overflow:hidden;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:22px 28px;gap:10px}.topbar h2{font-size:20px;margin:0 0 3px}.actions{display:flex;gap:8px}.connection{font-size:11px;color:var(--muted)}.connection.ready{color:var(--accent)}.messages{flex:1;overflow-y:auto;padding:28px;scroll-behavior:smooth}.welcome{text-align:center;max-width:380px;margin:24px auto 40px}.welcome .orbit{font-size:35px;display:inline-grid;place-items:center;background:#6ce5c40d;border:1px solid #6ce5c42a;width:78px;height:78px;border-radius:26px;box-shadow:0 0 40px #6ce5c410}.welcome h3{font-size:23px;margin:18px 0 10px}.message{display:flex;gap:10px;margin:18px 0;animation:rise .25s ease-out}.message .body{max-width:78%;min-width:90px}.meta{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--muted);margin:0 3px 6px}.bubble{background:var(--bubble);border:1px solid var(--line);padding:12px 17px;border-radius:18px 3px 18px 18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}.bubble img{max-width:300px;width:100%;max-height:260px;object-fit:contain;border-radius:10px;display:block}.bubble a{color:var(--accent);text-decoration:underline}.composer-wrap{padding:16px 24px 20px;border-top:1px solid var(--line)}.composer{display:flex;gap:10px;align-items:center}.composer input{padding:15px;border-radius:14px}.footnote{text-align:center;font-size:10px;color:var(--muted);margin-top:12px}.banner{padding:8px 20px;background:#6ce5c408;text-align:center;font-size:11px;color:var(--muted)}#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);border:1px solid var(--accent);background:var(--panel);padding:14px 24px;border-radius:14px;z-index:10;max-width:90%;box-shadow:0 15px 40px #0005}#toast:empty{display:none}progress{width:100%;height:4px;accent-color:var(--accent)}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.shell{grid-template-columns:180px minmax(0,1fr);padding:10px;gap:10px}.sidebar{padding:18px 12px}.topbar,.messages{padding:18px}.actions{flex-wrap:wrap}.topbar .btn{font-size:11px;padding:8px}.composer-wrap{padding:12px}.brand h1{font-size:19px}.logo{padding:8px;font-size:19px}}
+@media(max-width:570px){.shell{display:flex;flex-direction:column;padding:0;gap:0}.sidebar{border-radius:0;padding:12px;gap:10px;flex-shrink:0}.brand,.online,.section-title,.sidebar>.muted{display:none}.rooms{display:flex;gap:5px}.room{padding:8px;flex:1;font-size:12px}.room small{display:none}.profile{border:0;padding:0;display:flex;gap:6px}.profile-row{flex:1}.profile>.btn{font-size:11px}.main{border-radius:0;flex:1;min-height:0}.topbar{padding:12px}.topbar h2{font-size:15px}.messages{padding:12px}.message .body{max-width:85%}.welcome{margin:12px auto 20px}.welcome .orbit{width:50px;height:50px;font-size:25px}.welcome h3{font-size:19px}.footnote{font-size:9px}.composer .btn{padding:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><span class="logo">◈</span><div><h1>مدار</h1><span class="eyebrow">SERVER BUILDER</span></div></div>
+<p class="muted">آدم‌های خوب، گفت‌وگوهای بزرگ.<br>فضای کوچک ما برای در ارتباط ماندن.</p>
+<div><div class="section-title">فضاهای گفت‌وگو</div><nav class="rooms" aria-label="اتاق‌ها"><button class="room active" data-room="general"># گپ عمومی <small>01</small></button><button class="room" data-room="design"># استودیو طراحی <small>02</small></button><button class="room" data-room="developers"># توسعه‌دهندگان <small>03</small></button></nav></div>
+<div class="online"><div class="section-title">همین حالا اینجا هستند <span id="count">۰</span></div><div id="users"></div></div>
+<div class="profile"><div class="profile-row"><select id="avatar" aria-label="آواتار"><option>🚀</option><option>🌙</option><option>💎</option><option>🎨</option><option>👾</option><option>🌿</option></select><input id="username" maxlength="32" aria-label="نام شما" placeholder="نام شما"></div><button id="profileSave" class="btn">ثبت نام و آواتار</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><h2 id="roomTitle"># گپ عمومی</h2><span id="connection" class="connection">در حال اتصال…</span></div><div class="actions"><button id="notify" class="btn" aria-label="فعال کردن اعلان‌ها">♧ اعلان‌ها</button><button id="theme" class="btn" aria-label="تغییر تم">◐</button><button id="copy" class="btn" aria-label="کپی لینک اتاق">↗ دعوت</button></div></header>
+<div class="banner">✦ اینجا یک فضای مشترک است؛ با احترام و خیال راحت گفت‌وگو کنیم.</div>
+<section class="messages" id="messages" aria-label="پیام‌ها" aria-live="polite"><div class="welcome" id="welcome"><div class="orbit">✧</div><h3>هر ارتباط، یک شروع تازه.</h3><p class="muted">سلام کن، ایده‌ات را به اشتراک بگذار و به گفت‌وگو شکل بده.<br>پیام‌های این اتاق روی سرور ذخیره می‌شوند.</p></div><div id="timeline"></div></section>
+<div class="composer-wrap"><progress id="uploadProgress" hidden></progress><form id="composer" class="composer"><button id="attach" class="btn" type="button" aria-label="ارسال فایل یا تصویر">＋</button><input type="file" id="file" hidden accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.zip"><input id="message" placeholder="یک پیام خوب، شروع یک ارتباط خوبه…" aria-label="متن پیام" maxlength="4000" autocomplete="off" required><button id="send" class="btn accent" type="submit">ارسال ↗</button></form><div class="footnote">اتصال مستقیم به میزبان • حداکثر فایل ۵ مگابایت • این گفت‌وگو رمزنگاری سرتاسری نیست</div></div>
+</main>
+</div><div id="toast" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), titles={general:'# گپ عمومی',design:'# استودیو طراحی',developers:'# توسعه‌دهندگان'};
+let socket,room=titles[location.hash.slice(1)]?location.hash.slice(1):'general',ticket='',retry=0,timer,stopped=false;
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch{return d}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+$('username').value=store.get('sb-name','مهمان '+Math.floor(Math.random()*900+100));$('avatar').value=store.get('sb-avatar','🚀');if(store.get('sb-theme','dark')==='light')document.body.classList.add('light');
+function toast(text){$('toast').textContent=text;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',5000)}
+function send(data){if(socket?.readyState!==WebSocket.OPEN){toast('اتصال برقرار نیست؛ کمی صبر کنید');return false}socket.send(JSON.stringify(data));return true}
+function join(){store.set('sb-name',$('username').value.trim()||'مهمان');store.set('sb-avatar',$('avatar').value);send({type:'join',room,username:store.get('sb-name','مهمان'),avatar:$('avatar').value});$('roomTitle').textContent=titles[room];document.querySelectorAll('.room').forEach(b=>b.classList.toggle('active',b.dataset.room===room));location.hash=room}
+function render(m){
+ const line=document.createElement('article');line.className='message';line.dataset.id=m.id;
+ const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=m.avatar;
+ const body=document.createElement('div');body.className='body';const meta=document.createElement('div');meta.className='meta';
+ const name=document.createElement('strong');name.textContent=m.username;const time=document.createElement('time');time.dateTime=new Date(m.time).toISOString();time.textContent=new Date(m.time).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});meta.append(name,time);
+ const bubble=document.createElement('div');bubble.className='bubble';
+ if(m.kind==='file'&&/^\/uploads\/[a-f0-9-]{36}\.(png|jpg|jpeg|gif|webp|pdf|txt|zip)$/.test(m.text)){
+  const a=document.createElement('a');a.href=m.text;a.target='_blank';a.rel='noopener';a.textContent='↧ دریافت پیوست';
+  if(/\.(png|jpe?g|gif|webp)$/.test(m.text)){const img=document.createElement('img');img.src=m.text;img.alt='تصویر اشتراک‌گذاری‌شده';img.loading='lazy';a.replaceChildren(img)}bubble.append(a);
+ }else bubble.textContent=m.text;
+ body.append(meta,bubble);line.append(avatar,body);$('timeline').append(line);while($('timeline').children.length>300)$('timeline').firstChild.remove();$('messages').scrollTop=$('messages').scrollHeight;
+}
+function connect(){
+ $('connection').textContent=retry?'اتصال مجدد…':'در حال اتصال…';$('connection').classList.remove('ready');
+ socket=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws`);
+ socket.onopen=()=>{retry=0;$('connection').textContent='● متصل به مدار';$('connection').classList.add('ready');$('send').disabled=false;join()};
+ socket.onmessage=e=>{try{const data=JSON.parse(e.data);
+  if(data.type==='welcome')ticket=data.ticket;
+  if(data.type==='history'&&data.room===room){$('timeline').replaceChildren();data.messages.forEach(render)}
+  if(data.type==='message'&&data.message.room===room){render(data.message);if(document.hidden&&'Notification'in window&&Notification.permission==='granted')new Notification(data.message.username,{body:data.message.kind==='file'?'یک پیوست جدید':data.message.text})}
+  if(data.type==='users'){$('count').textContent=data.users.length.toLocaleString('fa-IR');$('users').replaceChildren();for(const u of data.users){const item=document.createElement('div');item.className='person';const av=document.createElement('span');av.className='avatar';av.textContent=u.avatar;const n=document.createElement('span');n.textContent=u.name;const dot=document.createElement('span');dot.className='dot';item.append(av,n,dot);$('users').append(item)}}
+  if(data.type==='error')toast(data.message);
+ }catch{toast('دریافت داده نامعتبر از سرور')}};
+ socket.onclose=e=>{$('send').disabled=true;$('connection').textContent='ارتباط قطع شد';ticket='';if(!stopped&&e.code!==1013)setTimeout(connect,Math.min(15000,1000*2**retry++));else if(e.code===1013)toast('ظرفیت سرور تکمیل است؛ بعداً دوباره تلاش کنید')};socket.onerror=()=>{};
+}
+$('composer').addEventListener('submit',e=>{e.preventDefault();const text=$('message').value.trim();if(text&&send({type:'message',text,kind:'text'}))$('message').value=''});
+document.querySelectorAll('.room').forEach(b=>b.onclick=()=>{room=b.dataset.room;join()});$('profileSave').onclick=()=>{if(!$('username').value.trim()){toast('یک نام وارد کنید');return}join()};
+$('theme').onclick=()=>{document.body.classList.toggle('light');store.set('sb-theme',document.body.classList.contains('light')?'light':'dark')};
+$('notify').onclick=async()=>{if(!('Notification'in window)||!window.isSecureContext){toast('اعلان مرورگر به HTTPS یا localhost نیاز دارد');return}toast((await Notification.requestPermission())==='granted'?'اعلان‌ها فعال شدند':'اجازه اعلان داده نشد')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('لینک اتاق کپی شد')}catch{toast('لینک را از نوار آدرس کپی کنید')}};
+$('attach').onclick=()=>$('file').click();$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;if(file.size>5000000){toast('حداکثر حجم فایل ۵ مگابایت است');return}if(!ticket){toast('ابتدا منتظر اتصال بمانید');return}
+ $('attach').disabled=true;$('uploadProgress').hidden=false;
+ try{const form=new FormData();form.append('file',file);const res=await fetch('/api/upload',{method:'POST',headers:{'X-Upload-Ticket':ticket},body:form});if(!res.ok)throw Error(await res.text());const data=await res.json();send({type:'message',text:data.url,kind:'file'})}catch(e){toast(e.message||'بارگذاری ناموفق بود')}finally{$('attach').disabled=false;$('uploadProgress').hidden=true;$('file').value=''}
+};
+window.addEventListener('beforeunload',()=>{stopped=true;socket?.close()});connect();
+</script>
+</body></html>

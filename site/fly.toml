@@ -1,0 +1,40 @@
+# Fly.io — اجرای ۲۴/۷ با SQLite روی دیسک پایدار
+app = "arman-web"
+primary_region = "ams"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3000"
+  # مسیر پایدار دیتابیس روی دیسک (fly volumes)
+  DATABASE_URL = "file:/data/dev.db"
+
+# دیسک پایدار برای SQLite (با fly volumes create data ساخته می‌شود)
+[[mounts]]
+  source = "data"
+  destination = "/data"
+
+[[services]]
+  internal_port = 3000
+  protocol = "tcp"
+
+  [services.concurrency]
+    hard_limit = 25
+    soft_limit = 20
+
+  [[services.ports]]
+    handlers = ["http"]
+    port = 80
+
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
+
+  [services.http_checks]
+    interval = 15
+    timeout = 2
+    grace_period = 10
+    method = "get"
+    path = "/"
+    protocol = "http"
