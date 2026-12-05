@@ -11,12 +11,7 @@ const values = [
   { icon: Users, title: "کاربرمحوری", desc: "هر تصمیم ما با گوش دادن به کاربران شکل می‌گیرد." },
 ];
 
-const team = [
-  { name: "امیر رضایی", role: "بنیان‌گذار و مدیرعامل" },
-  { name: "سارا محمدی", role: "مدیر فنی" },
-  { name: "نگار احمدی", role: "طراح ارشد UI/UX" },
-  { name: "حسین کریمی", role: "توسعه‌دهنده بک‌اند" },
-];
+const team = [{ name: "ادوان ال پی", role: "توسعه‌دهنده و بنیان‌گذار" }];
 
 export default function AboutPage() {
   return (

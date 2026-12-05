@@ -2,16 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { LogOut, RefreshCw, Ticket as TicketIcon, User, Loader2, Users, Globe, MessageSquare } from "lucide-react";
+import { LogOut, RefreshCw, Ticket as TicketIcon, User, Loader2, Users, Globe, MessageSquare, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TicketChat, type ChatTicket } from "@/components/dashboard/ticket-chat";
 import { UsersPanel } from "@/components/admin/users-panel";
 import { SitesPanel } from "@/components/admin/sites-panel";
 import { MessagesPanel } from "@/components/admin/messages-panel";
+import { ReviewsPanel } from "@/components/admin/reviews-panel";
 import { cn, formatDate } from "@/lib/utils";
 
 type Ticket = ChatTicket & { user?: { name: string; email: string } | null };
-type Tab = "tickets" | "users" | "sites" | "messages";
+type Tab = "tickets" | "users" | "sites" | "messages" | "reviews";
 
 const statusLabel: Record<string, string> = {
   open: "باز",
@@ -60,6 +61,7 @@ export function AdminDashboard() {
     { id: "users", label: "کاربران", icon: Users },
     { id: "sites", label: "سایت‌ها", icon: Globe },
     { id: "messages", label: "پیام‌ها", icon: MessageSquare },
+    { id: "reviews", label: "بازبینی‌ها", icon: Pencil },
   ];
 
   return (
@@ -99,6 +101,7 @@ export function AdminDashboard() {
         {tab === "users" && <UsersPanel />}
         {tab === "sites" && <SitesPanel />}
         {tab === "messages" && <MessagesPanel />}
+        {tab === "reviews" && <ReviewsPanel />}
         {tab === "tickets" && (
           <div className="grid gap-4 md:grid-cols-[320px_1fr]">
             <aside className="glass h-[75vh] overflow-auto rounded-3xl p-2">

@@ -1,6 +1,5 @@
 import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
-import { timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 
@@ -22,6 +21,39 @@ export type SessionPayload = {
   name: string;
   role: string;
 };
+
+/* ----------------------------- قفل موقت پس از خطاهای تکراری ----------------------------- */
+
+type FailRecord = { count: number; lockedUntil: number };
+const loginFails = new Map<string, FailRecord>();
+
+const MAX_LOGIN_FAILS = 5;
+const LOCKOUT_MS = 15 * 60_000; // ۱۵ دقیقه
+
+export function isLoginLocked(key: string): { locked: boolean; retryAfter: number } {
+  const rec = loginFails.get(key);
+  if (!rec) return { locked: false, retryAfter: 0 };
+  const now = Date.now();
+  if (rec.lockedUntil > now) {
+    return { locked: true, retryAfter: Math.ceil((rec.lockedUntil - now) / 1000) };
+  }
+  loginFails.delete(key);
+  return { locked: false, retryAfter: 0 };
+}
+
+export function recordLoginFailure(key: string): void {
+  const now = Date.now();
+  const rec = loginFails.get(key) ?? { count: 0, lockedUntil: 0 };
+  rec.count += 1;
+  if (rec.count >= MAX_LOGIN_FAILS) {
+    rec.lockedUntil = now + LOCKOUT_MS;
+  }
+  loginFails.set(key, rec);
+}
+
+export function clearLoginFailures(key: string): void {
+  loginFails.delete(key);
+}
 
 /** هش کردن رمز عبور با bcrypt (cost=12) */
 export function hashPassword(plain: string): Promise<string> {
@@ -112,46 +144,8 @@ export async function getCurrentUser() {
 
 /* ----------------------------- پنل مدیریت /admin ----------------------------- */
 
-const ADMIN_COOKIE = "arman_admin";
-
-/** بررسی رمز ادمین با مقایسه زمان‌ثابت (timing-safe) */
-export function verifyAdminPassword(input: string): boolean {
-  const expected = process.env.ADMIN_PASSWORD ?? "";
-  if (!expected) return false;
-  const a = Buffer.from(input);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
-}
-
-/** ذخیره کوکی ادمین */
-export async function setAdminCookie() {
-  const token = await signSession({
-    uid: "admin",
-    email: "admin@arman.web",
-    name: "مدیر",
-    role: "admin",
-  });
-  const store = await cookies();
-  store.set(ADMIN_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 7,
-  });
-}
-
-export async function clearAdminCookie() {
-  const store = await cookies();
-  store.delete(ADMIN_COOKIE);
-}
-
-/** آیا درخواست ادمین است؟ */
+/** آیا درخواست دهنده نقش administrator در دیتابیس دارد؟ (بدون رمز مسبقاً تعریف‌شده) */
 export async function isAdmin(): Promise<boolean> {
-  const store = await cookies();
-  const token = store.get(ADMIN_COOKIE)?.value;
-  if (!token) return false;
-  const payload = await verifySession(token);
-  return payload?.role === "admin";
+  const user = await getCurrentUser();
+  return Boolean(user && user.role === "admin");
 }

@@ -47,19 +47,26 @@ export const profileSchema = z.object({
     .optional(),
 });
 
-export const contactSchema = z.object({
-  name: z.string().min(2, "نام باید حداقل ۲ کاراکتر باشد"),
-  email: emailField,
-  subject: z.string().min(3, "موضوع باید حداقل ۳ کاراکتر باشد"),
-  message: z.string().min(10, "پیام باید حداقل ۱۰ کاراکتر باشد"),
-});
-
 const slugField = z
   .string()
   .regex(
     /^[a-zA-Z0-9-]{3,30}$/,
     "لینک باید ۳ تا ۳۰ کاراکتر انگلیسی، عدد یا خط تیره باشد",
   )
+  .optional();
+
+const domainField = z
+  .union([
+    z
+      .string()
+      .trim()
+      .max(253, "دامنه بسیار طولانی است")
+      .regex(
+        /^(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))+$/i,
+        "دامنه معتبر نیست (مثلاً app.example.com)",
+      ),
+    z.literal(""),
+  ])
   .optional();
 
 export const hostSchema = z.object({
@@ -69,6 +76,7 @@ export const hostSchema = z.object({
     .min(1, "کد HTML خالی است")
     .max(500_000, "حجم کد بسیار زیاد است (حداکثر ۵۰۰ کیلوبایت)"),
   customSlug: slugField,
+  customDomain: domainField,
 });
 
 const fileSchema = z.object({
@@ -87,6 +95,7 @@ export const buildSchema = z.object({
     .min(1, "حداقل یک فایل لازم است")
     .max(50, "حداکثر ۵۰ فایل مجاز است"),
   customSlug: slugField,
+  customDomain: domainField,
 });
 
 export const ticketSchema = z.object({
@@ -108,6 +117,5 @@ export const replySchema = z.object({
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type ProfileInput = z.infer<typeof profileSchema>;
-export type ContactInput = z.infer<typeof contactSchema>;
 export type HostInput = z.infer<typeof hostSchema>;
 export type BuildInput = z.infer<typeof buildSchema>;

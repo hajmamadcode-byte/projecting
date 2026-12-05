@@ -22,7 +22,7 @@ export default async function EditSitePage({
       >
         <ArrowRight className="h-4 w-4" /> بازگشت به سایت‌ها
       </Link>
-      <SiteEditor type={type} slug={slug} />
+      <SiteEditor type={type} slug={slug} vip={user.vip} />
     </div>
   );
 }

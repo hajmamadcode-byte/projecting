@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser, isAdmin } from "@/lib/auth";
 import { assertSameOrigin } from "@/lib/csrf";
+import { normalizeDomain, isValidDomain } from "@/lib/security";
+import { domainTaken } from "@/lib/custom-domain";
 
 type Ctx = { params: Promise<{ slug: string }> };
 
@@ -30,6 +32,8 @@ export async function GET(_request: NextRequest, { params }: Ctx) {
     files,
     videoPending: project.videoPending,
     blocked: project.blocked,
+    customDomain: project.customDomain,
+    vip: user?.vip ?? false,
   });
 }
 
@@ -59,13 +63,32 @@ export async function PATCH(request: NextRequest, { params }: Ctx) {
   const input = (body ?? {}) as {
     name?: unknown;
     files?: unknown;
+    customDomain?: unknown;
   };
-  const data: { name?: string; files?: string; videoPending?: boolean } = {};
+  const data: { name?: string; files?: string; videoPending?: boolean; customDomain?: string | null } = {};
   if (typeof input.name === "string" && input.name.trim()) data.name = input.name.trim().slice(0, 80);
   if (Array.isArray(input.files)) {
     const files = input.files as { path: string; content: string }[];
     data.files = JSON.stringify(files);
     data.videoPending = files.some((f) => /<video[\s>]|youtube|vimeo|aparat|\.mp4|\.webm/i.test(f.content));
+  }
+  if (typeof input.customDomain === "string") {
+    const raw = input.customDomain.trim();
+    if (raw === "") {
+      data.customDomain = null;
+    } else {
+      if (!user?.vip) {
+        return NextResponse.json({ error: "دامنه اختصاصی فقط مخصوص کاربران VIP است." }, { status: 403 });
+      }
+      const domain = normalizeDomain(raw);
+      if (!isValidDomain(domain)) {
+        return NextResponse.json({ error: "دامنه معتبر نیست." }, { status: 400 });
+      }
+      if (domain !== project.customDomain && (await domainTaken(domain))) {
+        return NextResponse.json({ error: "این دامنه قبلاً ثبت شده است." }, { status: 409 });
+      }
+      data.customDomain = domain;
+    }
   }
   if (Object.keys(data).length === 0) {
     return NextResponse.json({ error: "تغییری ارسال نشده." }, { status: 400 });

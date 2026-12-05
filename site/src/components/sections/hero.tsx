@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, Play, ShieldCheck, Zap, Star } from "lucide-react";
+import { ArrowLeft, Play, ShieldCheck, Zap } from "lucide-react";
 
 const container = {
   hidden: {},
@@ -54,9 +54,8 @@ export function Hero() {
             variants={item}
             className="mt-6 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg"
           >
-            آرمان وب یک پلتفرم فارسی، سریع و امن است که با جدیدترین تکنولوژی‌های
-            وب ساخته شده. دیزاین چشم‌نواز، انیمیشن‌های نرم و امکانات قدرتمند —
-            همه در یک جا.
+            آرمان وب یک پلتفرم فارسی، سریع و امن است. دیزاین چشم‌نواز، انیمیشن‌های
+            نرم و امکانات قدرتمند — همه در یک جا.
           </motion.p>
 
           <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
@@ -81,13 +80,10 @@ export function Hero() {
             className="mt-9 flex flex-wrap items-center gap-6 text-sm text-muted-foreground"
           >
             <span className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-primary" /> امنیت سطح بانک
+              <ShieldCheck className="h-5 w-5 text-primary" /> امنیت سطح بالا
             </span>
             <span className="flex items-center gap-2">
               <Zap className="h-5 w-5 text-gold" /> سرعت فوق‌العاده
-            </span>
-            <span className="flex items-center gap-2">
-              <Star className="h-5 w-5 text-accent" /> رضایت ۹۸٪ کاربران
             </span>
           </motion.div>
         </motion.div>
@@ -133,32 +129,6 @@ export function Hero() {
               <div className="h-11 w-40 rounded-full bg-gradient-to-l from-primary to-accent" />
             </div>
           </div>
-
-          {/* کارت شناور کوچک */}
-          <motion.div
-            animate={reduce ? undefined : { y: [0, -14, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="glass absolute -left-6 top-16 hidden rounded-2xl px-4 py-3 shadow-xl sm:block"
-          >
-            <p className="text-xs text-muted-foreground">کاربران فعال</p>
-            <p className="text-2xl font-black text-gradient">+۱۲٬۰۰۰</p>
-          </motion.div>
-
-          <motion.div
-            animate={reduce ? undefined : { y: [0, 12, 0] }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1,
-            }}
-            className="glass absolute -right-4 bottom-10 hidden rounded-2xl px-4 py-3 shadow-xl sm:block"
-          >
-            <p className="text-xs text-muted-foreground">امتیاز کاربران</p>
-            <p className="flex items-center gap-1 text-2xl font-black text-gradient">
-              ۴.۹ <Star className="h-5 w-5 text-gold" />
-            </p>
-          </motion.div>
         </motion.div>
       </div>
     </section>

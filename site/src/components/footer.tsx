@@ -1,21 +1,39 @@
 import Link from "next/link";
-import { Sparkles, Globe, MessageCircle, Send } from "lucide-react";
+import { Sparkles, Ticket } from "lucide-react";
+import {
+  HomeIcon,
+  WebsiteBuildIcon,
+  PhpHostIcon,
+  PythonHostIcon,
+  AboutIcon,
+  RulesIcon,
+  DashboardIcon,
+  TicketIcon,
+} from "@/components/icons";
 
 const cols = [
   {
     title: "محصول",
     links: [
-      { href: "/", label: "خانه" },
-      { href: "/dashboard", label: "داشبورد" },
-      { href: "/register", label: "شروع کنید" },
+      { href: "/", label: "خانه", Icon: HomeIcon },
+      { href: "/create", label: "ساخت سایت", Icon: WebsiteBuildIcon },
+      { href: "/php", label: "میزبانی PHP", Icon: PhpHostIcon },
+      { href: "/python", label: "میزبانی پایتون", Icon: PythonHostIcon },
     ],
   },
   {
-    title: "شرکت",
+    title: "حساب",
     links: [
-      { href: "/about", label: "درباره ما" },
-      { href: "/contact", label: "تماس با ما" },
-      { href: "/legal", label: "قوانین و حریم خصوصی" },
+      { href: "/dashboard", label: "داشبورد", Icon: DashboardIcon },
+      { href: "/dashboard/tickets", label: "تیکت و پشتیبانی", Icon: TicketIcon },
+      { href: "/register", label: "شروع کنید", Icon: WebsiteBuildIcon },
+    ],
+  },
+  {
+    title: "آرمان وب",
+    links: [
+      { href: "/about", label: "درباره ما", Icon: AboutIcon },
+      { href: "/legal", label: "قوانین و حریم خصوصی", Icon: RulesIcon },
     ],
   },
 ];
@@ -23,7 +41,7 @@ const cols = [
 export function Footer() {
   return (
     <footer className="relative mt-24 border-t border-border/60">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-white">
@@ -37,16 +55,13 @@ export function Footer() {
             آرمان وب؛ پلتفرمی مدرن، امن و دیزاین‌محور برای ساخت تجربه‌های دیجیتال
             خارق‌العاده. فارسی، راست‌چین و ریسپانسیو.
           </p>
-          <div className="mt-5 flex gap-2">
-            {[Globe, MessageCircle, Send].map((Icon, i) => (
-              <span
-                key={i}
-                className="glass grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition hover:text-primary"
-              >
-                <Icon className="h-4 w-4" />
-              </span>
-            ))}
-          </div>
+          <Link
+            href="/dashboard/tickets"
+            className="glass mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted-foreground transition hover:text-primary"
+          >
+            <Ticket className="h-4 w-4" />
+            برای سوال، نظر، گزارش مشکل به بخش تیکت داشبورد مراجعه فرمایید
+          </Link>
         </div>
 
         {cols.map((c) => (
@@ -57,8 +72,9 @@ export function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-muted-foreground transition hover:text-primary"
+                    className="flex items-center gap-2 text-sm text-muted-foreground transition hover:text-primary"
                   >
+                    <l.Icon className="h-4 w-4 shrink-0" />
                     {l.label}
                   </Link>
                 </li>

@@ -11,6 +11,7 @@ import {
   Settings,
   Sparkles,
 } from "lucide-react";
+import { RatingReview } from "@/components/dashboard/rating-review";
 
 export const metadata: Metadata = { title: "پیش‌خوان" };
 
@@ -72,6 +73,8 @@ export default async function DashboardPage() {
           </div>
         ))}
       </div>
+
+      <RatingReview user={{ id: user.id, name: user.name }} />
 
       {/* اطلاعات پروفایل */}
       <div className="glass rounded-4xl p-6 sm:p-7">

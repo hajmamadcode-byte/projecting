@@ -3,12 +3,15 @@ import { prisma } from "@/lib/prisma";
 import { hashPassword, setSessionCookie, signSession } from "@/lib/auth";
 import { registerSchema } from "@/lib/validation";
 import { assertSameOrigin } from "@/lib/csrf";
+import { guard } from "@/lib/guard";
 
 /** POST /api/auth/register — ثبت‌نام کاربر جدید */
 export async function POST(request: NextRequest) {
   if (!assertSameOrigin(request)) {
     return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 403 });
   }
+  const blocked = guard(request, "register", 5, 60 * 60_000);
+  if (blocked) return blocked;
 
   let body: unknown;
   try {

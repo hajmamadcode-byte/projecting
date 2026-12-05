@@ -93,11 +93,6 @@ export function LoginForm() {
           ثبت‌نام کنید
         </Link>
       </p>
-
-      <div className="mt-5 rounded-xl bg-primary/5 px-4 py-3 text-center text-xs text-muted-foreground">
-        حساب نمونه: <span dir="ltr">admin@arman.web</span> / رمز:{" "}
-        <span dir="ltr">Admin12345</span>
-      </div>
     </motion.div>
   );
 }

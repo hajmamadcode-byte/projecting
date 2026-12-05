@@ -5,6 +5,9 @@ import { buildSchema } from "@/lib/validation";
 import { assertSameOrigin } from "@/lib/csrf";
 import { randomSlug } from "@/lib/utils";
 import { containsVideo } from "@/lib/video";
+import { guard } from "@/lib/guard";
+import { normalizeDomain } from "@/lib/security";
+import { domainTaken } from "@/lib/custom-domain";
 
 function publicBase(request: NextRequest): string {
   const proto = request.headers.get("x-forwarded-proto") ?? "https";
@@ -18,6 +21,8 @@ export async function POST(request: NextRequest) {
   if (!assertSameOrigin(request)) {
     return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 403 });
   }
+  const blocked = guard(request, "build", 30, 60 * 60_000);
+  if (blocked) return blocked;
 
   let body: unknown;
   try {
@@ -55,6 +60,23 @@ export async function POST(request: NextRequest) {
     vipSlug = custom;
   }
 
+  // دامنه اختصاصی VIP
+  let customDomain: string | null = null;
+  const rawDomain = parsed.data.customDomain?.trim();
+  if (rawDomain) {
+    if (!user?.vip) {
+      return NextResponse.json(
+        { error: "دامنه اختصاصی فقط مخصوص کاربران VIP است." },
+        { status: 403 },
+      );
+    }
+    const domain = normalizeDomain(rawDomain);
+    if (await domainTaken(domain)) {
+      return NextResponse.json({ error: "این دامنه قبلاً ثبت شده است." }, { status: 409 });
+    }
+    customDomain = domain;
+  }
+
   // اطمینان از وجود فایل ورودی (index.html یا فایل html)
   const files = parsed.data.files;
   const hasEntry = files.some((f) => /\.(html?|php)$/i.test(f.path));
@@ -81,8 +103,9 @@ export async function POST(request: NextRequest) {
       userId: user?.id ?? null,
       videoPending: hasVideo,
       vipSlug,
+      customDomain,
     },
-    select: { slug: true, name: true, videoPending: true, vipSlug: true },
+    select: { slug: true, name: true, videoPending: true, vipSlug: true, customDomain: true },
   });
 
   const base = publicBase(request);
@@ -93,6 +116,7 @@ export async function POST(request: NextRequest) {
       path: `/b/${project.slug}`,
       url: `${base}/b/${project.slug}`,
       vipUrl: project.vipSlug ? `${base}/vip/${project.vipSlug}` : null,
+      customUrl: project.customDomain ? `https://${project.customDomain}` : null,
       videoPending: project.videoPending,
     },
     { status: 201 },

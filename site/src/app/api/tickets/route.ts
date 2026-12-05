@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser, isAdmin } from "@/lib/auth";
 import { ticketSchema } from "@/lib/validation";
 import { assertSameOrigin } from "@/lib/csrf";
+import { guard } from "@/lib/guard";
 
 /** GET /api/tickets — لیست تیکت‌ها (کاربر: خودش، ادمین: همه) */
 export async function GET() {
@@ -29,6 +30,8 @@ export async function POST(request: NextRequest) {
   if (!assertSameOrigin(request)) {
     return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 403 });
   }
+  const blocked = guard(request, "ticket", 10, 60 * 60_000);
+  if (blocked) return blocked;
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "احراز هویت نشده است." }, { status: 401 });
 

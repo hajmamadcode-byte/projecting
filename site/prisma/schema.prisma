@@ -24,6 +24,7 @@ model User {
   warning      String?  // متن اخطار مدیر برای نمایش در داشبورد
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  lastSeen     DateTime @default(now()) // آخرین زمان فعال بودن کاربر (برای محاسبه کاربران فعال)
 
   messages ContactMessage[]
   pages    HostedPage[]
@@ -31,6 +32,8 @@ model User {
   tickets  Ticket[]
   messagesFrom Message[] @relation("MessageFrom")
   messagesTo   Message[] @relation("MessageTo")
+  ratings  Rating[]
+  reviews  Review[]
 }
 
 model ContactMessage {
@@ -55,6 +58,7 @@ model HostedPage {
   blocked   Boolean  @default(false) // صفحه مسدود شده توسط مدیر
   videoPending Boolean @default(false) // نیازمند تایید مدیر چون ویدیو دارد
   vipSlug   String?  @unique // لینک سفارشی VIP: /vip/<vipSlug>
+  customDomain String? @unique // دامنه اختصاصی VIP (مثلاً php.example.com)
   createdAt DateTime @default(now())
 
   user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
@@ -71,6 +75,7 @@ model SiteProject {
   blocked   Boolean  @default(false) // پروژه مسدود شده توسط مدیر
   videoPending Boolean @default(false) // نیازمند تایید مدیر چون ویدیو دارد
   vipSlug   String?  @unique // لینک سفارشی VIP: /vip/<vipSlug>
+  customDomain String? @unique // دامنه اختصاصی VIP (مثلاً myapp.example.com)
   createdAt DateTime @default(now())
 
   user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
@@ -116,4 +121,28 @@ model Message {
   fromUserId String
   to         User   @relation("MessageTo", fields: [toUserId], references: [id], onDelete: Cascade)
   toUserId   String
+}
+
+// امتیاز کاربران سایت (۱ تا ۵星، یک امتیاز برای هر کاربر)
+model Rating {
+  id        String   @id @default(cuid())
+  stars     Int      // ۱ تا ۵
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user   User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String  @unique // هر کاربر فقط یک امتیاز می‌دهد
+}
+
+// بازبینی/شهادت کاربران (به انتظار تایید مدیر)
+model Review {
+  id        String   @id @default(cuid())
+  content   String   // متن بازبینی
+  rating    Int?     // امتیاز ۱ تا ۵ (اختیاری)
+  approved  Boolean  @default(false) // تایید شده توسط مدیر؟
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId String?
 }

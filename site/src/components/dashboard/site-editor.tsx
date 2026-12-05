@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
 
 type FileEntry = { path: string; content: string };
 
-type Props = { type: "host" | "project"; slug: string };
+type Props = { type: "host" | "project"; slug: string; vip?: boolean };
 
-export function SiteEditor({ type, slug }: Props) {
+export function SiteEditor({ type, slug, vip = false }: Props) {
   const api = type === "host" ? "host" : "build";
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -20,6 +20,7 @@ export function SiteEditor({ type, slug }: Props) {
   const [html, setHtml] = useState("");
   const [files, setFiles] = useState<FileEntry[]>([]);
   const [active, setActive] = useState("");
+  const [customDomain, setCustomDomain] = useState("");
 
   useEffect(() => {
     fetch(`/api/${api}/${slug}`)
@@ -27,6 +28,7 @@ export function SiteEditor({ type, slug }: Props) {
       .then((d) => {
         if (d.error) throw new Error(d.error);
         setTitle(d.title ?? d.name ?? "");
+        setCustomDomain(d.customDomain ?? "");
         if (type === "host") setHtml(d.html ?? "");
         else {
           setFiles(d.files ?? []);
@@ -45,7 +47,10 @@ export function SiteEditor({ type, slug }: Props) {
     setError(null);
     setSaved(false);
     try {
-      const body = type === "host" ? { html } : { name: title, files };
+      const body =
+        type === "host"
+          ? { html, customDomain }
+          : { name: title, files, customDomain };
       const res = await fetch(`/api/${api}/${slug}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -121,6 +126,24 @@ export function SiteEditor({ type, slug }: Props) {
       </div>
 
       {error && <div className="bg-red-500/10 px-4 py-2 text-sm text-red-500">{error}</div>}
+
+      {vip && (
+        <div className="border-b border-border/60 p-4">
+          <label className="mb-1 block text-sm font-bold">دامنه اختصاصی</label>
+          <div className="flex flex-wrap items-center gap-2">
+            <Input
+              value={customDomain}
+              onChange={(e) => setCustomDomain(e.target.value)}
+              placeholder="myapp.example.com"
+              dir="ltr"
+              className="h-9 max-w-xs"
+            />
+            <span className="text-xs text-muted-foreground">
+              بدون http و بدون مسیر. برای اتصال، دامنه را در Vercel اضافه و DNS را هدایت کنید.
+            </span>
+          </div>
+        </div>
+      )}
 
       {type === "project" && (
         <div className="flex items-center gap-1 overflow-x-auto border-b border-border/60 p-2">

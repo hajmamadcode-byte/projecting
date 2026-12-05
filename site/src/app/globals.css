@@ -230,3 +230,65 @@ a,
 * {
   -webkit-overflow-scrolling: touch;
 }
+/* ---------------------------------------------------------------------------
+   سازگاری با موبایل و مرورگرهای قدیمی‌تر
+--------------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* جلوگیری از سرریز افقی ناشی از المان‌های عریض در موبایل */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   نوار تبلیغات پایین صفحه
+--------------------------------------------------------------------------- */
+@keyframes ad-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.ad-gradient {
+  background: linear-gradient(120deg, #7c3aed, #db2777, #f59e0b, #7c3aed);
+  background-size: 300% 300%;
+  animation: ad-shift 6s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-gradient { animation: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   امنیت تکمیلی و جزئیات
+--------------------------------------------------------------------------- */
+::selection {
+  background: rgba(124, 58, 237, 0.35);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

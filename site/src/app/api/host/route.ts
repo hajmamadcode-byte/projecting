@@ -5,6 +5,9 @@ import { hostSchema } from "@/lib/validation";
 import { assertSameOrigin } from "@/lib/csrf";
 import { randomSlug } from "@/lib/utils";
 import { containsVideo } from "@/lib/video";
+import { guard } from "@/lib/guard";
+import { normalizeDomain } from "@/lib/security";
+import { domainTaken } from "@/lib/custom-domain";
 
 /** ساخت لینک عمومی بر اساس هدرهای واقعی (پشت تونل/پراکسی) */
 function publicBase(request: NextRequest): string {
@@ -19,6 +22,8 @@ export async function POST(request: NextRequest) {
   if (!assertSameOrigin(request)) {
     return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 403 });
   }
+  const blocked = guard(request, "host", 30, 60 * 60_000);
+  if (blocked) return blocked;
 
   let body: unknown;
   try {
@@ -56,6 +61,23 @@ export async function POST(request: NextRequest) {
     vipSlug = custom;
   }
 
+  // دامنه اختصاصی VIP
+  let customDomain: string | null = null;
+  const rawDomain = parsed.data.customDomain?.trim();
+  if (rawDomain) {
+    if (!user?.vip) {
+      return NextResponse.json(
+        { error: "دامنه اختصاصی فقط مخصوص کاربران VIP است." },
+        { status: 403 },
+      );
+    }
+    const domain = normalizeDomain(rawDomain);
+    if (await domainTaken(domain)) {
+      return NextResponse.json({ error: "این دامنه قبلاً ثبت شده است." }, { status: 409 });
+    }
+    customDomain = domain;
+  }
+
   // ساخت اسلاگ یکتا (در صورت تصادم احتمالی دوباره تلاش می‌کنیم)
   let slug = randomSlug();
   for (let i = 0; i < 5; i++) {
@@ -72,8 +94,9 @@ export async function POST(request: NextRequest) {
       userId: user?.id ?? null,
       videoPending: containsVideo(parsed.data.html),
       vipSlug,
+      customDomain,
     },
-    select: { slug: true, title: true, createdAt: true, videoPending: true, vipSlug: true },
+    select: { slug: true, title: true, createdAt: true, videoPending: true, vipSlug: true, customDomain: true },
   });
 
   const base = publicBase(request);
@@ -85,6 +108,7 @@ export async function POST(request: NextRequest) {
       path: `/host/${page.slug}`,
       url: `${base}/host/${page.slug}`,
       vipUrl: page.vipSlug ? `${base}/vip/${page.vipSlug}` : null,
+      customUrl: page.customDomain ? `https://${page.customDomain}` : null,
       videoPending: page.videoPending,
     },
     { status: 201 },

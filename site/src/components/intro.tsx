@@ -12,6 +12,7 @@ export function Intro() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     const seen = sessionStorage.getItem("arman_intro_seen");
     if (seen) return;
     setShow(true);

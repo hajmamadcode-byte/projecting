@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Vazirmatn, Fira_Code } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { AdBar } from "@/components/ad-bar";
 import "./globals.css";
 
 /* فونت فارسی وزیرمتن — از Google Fonts به‌صورت بهینه بارگذاری می‌شود */
@@ -41,13 +42,20 @@ export const viewport: Viewport = {
   ],
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
-      <body className={`${vazir.variable} ${fira.variable} min-h-screen antialiased`}>
+      <body className={`${vazir.variable} ${fira.variable} min-h-screen overflow-x-hidden antialiased`}>
+        <noscript>
+          <div style={{ padding: "2rem", textAlign: "center", fontFamily: "system-ui" }}>
+            برای استفاده از آرمان وب، جاوااسکریپت مرورگر را فعال کنید.
+          </div>
+        </noscript>
         <ThemeProvider>{children}</ThemeProvider>
+        <AdBar />
       </body>
     </html>
   );

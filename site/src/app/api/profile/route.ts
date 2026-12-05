@@ -10,6 +10,11 @@ export async function GET() {
   if (!user) {
     return NextResponse.json({ error: "احراز هویت نشده است." }, { status: 401 });
   }
+  // ثبت آخرین مشاهده برای محاسبه کاربران فعال
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { lastSeen: new Date() },
+  });
   return NextResponse.json({ user });
 }
 

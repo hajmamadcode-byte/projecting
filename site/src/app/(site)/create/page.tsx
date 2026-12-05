@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
-import { Code2, Rocket, ArrowLeft, Check, Terminal } from "lucide-react";
+import { Code2, Rocket, ArrowLeft, Check, Terminal, FileCode2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "ساخت سایت",
@@ -39,6 +39,16 @@ const plans = [
     cta: "شروع PHP",
     accent: "from-violet-500 to-fuchsia-500",
   },
+  {
+    href: "/python",
+    icon: FileCode2,
+    title: "پایتون",
+    badge: "ویژه پایتون",
+    desc: "فایل و پوشه بساز، کتابخانه نصب کن و با ترمینال در مرورگر اجرا کن.",
+    features: ["ترمینال", "نصب کتابخانه", "ویرایشگر و آپلود"],
+    cta: "شروع پایتون",
+    accent: "from-sky-500 to-blue-600",
+  },
 ];
 
 export default function CreatePage() {
@@ -54,7 +64,7 @@ export default function CreatePage() {
         </p>
       </Reveal>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
+      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {plans.map((p, i) => (
           <Reveal key={p.href} delay={i * 0.1}>
             <div className="glass flex h-full flex-col rounded-4xl p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">

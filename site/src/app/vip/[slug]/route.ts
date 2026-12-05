@@ -16,10 +16,13 @@ export async function GET(
 ) {
   const { slug } = await params;
 
-  const page = await prisma.hostedPage.findUnique({ where: { vipSlug: slug } });
+  const page =
+    (await prisma.hostedPage.findUnique({ where: { vipSlug: slug } })) ??
+    (await prisma.hostedPage.findUnique({ where: { customDomain: slug } }));
   const project = page
     ? null
-    : await prisma.siteProject.findUnique({ where: { vipSlug: slug } });
+    : (await prisma.siteProject.findUnique({ where: { vipSlug: slug } })) ??
+      (await prisma.siteProject.findUnique({ where: { customDomain: slug } }));
 
   if (!page && !project) {
     return new Response(

@@ -4,14 +4,30 @@ import {
   verifyPassword,
   setSessionCookie,
   signSession,
+  isLoginLocked,
+  recordLoginFailure,
+  clearLoginFailures,
 } from "@/lib/auth";
 import { loginSchema } from "@/lib/validation";
 import { assertSameOrigin } from "@/lib/csrf";
+import { guard } from "@/lib/guard";
+import { rateKey } from "@/lib/security";
 
 /** POST /api/auth/login — ورود با ایمیل یا شماره موبایل */
 export async function POST(request: NextRequest) {
   if (!assertSameOrigin(request)) {
     return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 403 });
+  }
+  const blocked = guard(request, "login", 10, 5 * 60_000);
+  if (blocked) return blocked;
+
+  const key = rateKey(request, "login");
+  const lock = isLoginLocked(key);
+  if (lock.locked) {
+    return NextResponse.json(
+      { error: "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید." },
+      { status: 429, headers: { "Retry-After": String(lock.retryAfter) } },
+    );
   }
 
   let body: unknown;
@@ -53,7 +69,12 @@ export async function POST(request: NextRequest) {
   }
 
   const ok = await verifyPassword(parsed.data.password, user.passwordHash);
-  if (!ok) return invalid;
+  if (!ok) {
+    recordLoginFailure(key);
+    return invalid;
+  }
+
+  clearLoginFailures(key);
 
   const token = await signSession({
     uid: user.id,

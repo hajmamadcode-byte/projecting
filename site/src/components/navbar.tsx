@@ -4,21 +4,30 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, LayoutDashboard, LogOut, Sparkles } from "lucide-react";
+import { Menu, X, LayoutDashboard, LogOut, Sparkles, Ticket } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import {
+  HomeIcon,
+  WebsiteBuildIcon,
+  PlaygroundIcon,
+  PhpHostIcon,
+  PythonHostIcon,
+  AboutIcon,
+  RulesIcon,
+} from "@/components/icons";
 
 type PublicUser = { name: string; email: string } | null;
 
 const links = [
-  { href: "/", label: "خانه" },
-  { href: "/create", label: "ساخت سایت" },
-  { href: "/playground", label: "زمین بازی کد" },
-  { href: "/php", label: "میزبانی PHP" },
-  { href: "/about", label: "درباره ما" },
-  { href: "/contact", label: "تماس با ما" },
-  { href: "/legal", label: "قوانین" },
+  { href: "/", label: "خانه", Icon: HomeIcon },
+  { href: "/create", label: "ساخت سایت", Icon: WebsiteBuildIcon },
+  { href: "/playground", label: "زمین بازی کد", Icon: PlaygroundIcon },
+  { href: "/php", label: "میزبانی PHP", Icon: PhpHostIcon },
+  { href: "/python", label: "میزبانی پایتون", Icon: PythonHostIcon },
+  { href: "/about", label: "درباره ما", Icon: AboutIcon },
+  { href: "/legal", label: "قوانین", Icon: RulesIcon },
 ];
 
 export function Navbar() {
@@ -82,14 +91,16 @@ export function Navbar() {
             <li key={l.href}>
               <Link
                 href={l.href}
+                title={l.label}
+                aria-label={l.label}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm transition-colors",
+                  "glass grid h-11 w-11 place-items-center rounded-2xl transition-all",
                   pathname === l.href
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:text-foreground",
+                    ? "bg-primary/20 text-primary shadow-lg shadow-primary/20"
+                    : "text-muted-foreground hover:bg-primary/5 hover:text-foreground",
                 )}
               >
-                {l.label}
+                <l.Icon className="h-5 w-5" />
               </Link>
             </li>
           ))}
@@ -107,6 +118,14 @@ export function Navbar() {
               >
                 <LayoutDashboard className="h-4 w-4" />
                 داشبورد
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => router.push("/dashboard/tickets")}
+              >
+                <Ticket className="h-4 w-4" />
+                تیکت
               </Button>
               <Button variant="ghost" size="sm" onClick={logout}>
                 <LogOut className="h-4 w-4" />
@@ -155,14 +174,17 @@ export function Navbar() {
                   <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
+                    title={l.label}
+                    aria-label={l.label}
                     className={cn(
-                      "block rounded-xl px-4 py-3 text-sm",
+                      "flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-colors",
                       pathname === l.href
                         ? "bg-primary/10 text-primary"
                         : "text-foreground hover:bg-primary/5",
                     )}
                   >
-                    {l.label}
+                    <l.Icon className="h-5 w-5 shrink-0" />
+                    <span className="truncate">{l.label}</span>
                   </Link>
                 </li>
               ))}
@@ -177,6 +199,15 @@ export function Navbar() {
                     }}
                   >
                     <LayoutDashboard className="h-4 w-4" /> داشبورد
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setOpen(false);
+                      router.push("/dashboard/tickets");
+                    }}
+                  >
+                    <Ticket className="h-4 w-4" /> تیکت
                   </Button>
                   <Button variant="outline" onClick={logout}>
                     <LogOut className="h-4 w-4" /> خروج

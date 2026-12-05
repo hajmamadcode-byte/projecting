@@ -31,10 +31,10 @@ export default function NotFound() {
           <Home className="h-5 w-5" /> صفحه اصلی
         </Link>
         <Link
-          href="/contact"
+          href="/dashboard/tickets"
           className="inline-flex h-12 items-center gap-2 rounded-full border border-border px-6 font-medium text-foreground transition hover:border-primary hover:text-primary"
         >
-          تماس با ما <ArrowLeft className="h-5 w-5" />
+          تیکت و پشتیبانی <ArrowLeft className="h-5 w-5" />
         </Link>
       </div>
     </div>

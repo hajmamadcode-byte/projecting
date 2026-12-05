@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser, isAdmin } from "@/lib/auth";
 import { assertSameOrigin } from "@/lib/csrf";
+import { normalizeDomain, isValidDomain } from "@/lib/security";
+import { domainTaken } from "@/lib/custom-domain";
 
 type Ctx = { params: Promise<{ slug: string }> };
 
@@ -24,6 +26,8 @@ export async function GET(_request: NextRequest, { params }: Ctx) {
     html: page.html,
     videoPending: page.videoPending,
     blocked: page.blocked,
+    customDomain: page.customDomain,
+    vip: user?.vip ?? false,
   });
 }
 
@@ -50,17 +54,41 @@ export async function PATCH(request: NextRequest, { params }: Ctx) {
   } catch {
     return NextResponse.json({ error: "بدنه نامعتبر است." }, { status: 400 });
   }
-  const html = (body as { html?: unknown })?.html;
-  if (typeof html !== "string" || html.length > 500_000) {
-    return NextResponse.json({ error: "HTML نامعتبر است." }, { status: 400 });
+  const input = (body ?? {}) as { html?: unknown; customDomain?: unknown };
+  const data: { html?: string; videoPending?: boolean; customDomain?: string | null } = {};
+
+  if (input.html !== undefined) {
+    if (typeof input.html !== "string" || input.html.length > 500_000) {
+      return NextResponse.json({ error: "HTML نامعتبر است." }, { status: 400 });
+    }
+    data.html = input.html;
+    data.videoPending = /<video[\s>]|youtube|vimeo|aparat|\.mp4|\.webm/i.test(input.html);
   }
-  await prisma.hostedPage.update({
-    where: { slug },
-    data: {
-      html,
-      videoPending: /<video[\s>]|youtube|vimeo|aparat|\.mp4|\.webm/i.test(html),
-    },
-  });
+
+  if (typeof input.customDomain === "string") {
+    const raw = input.customDomain.trim();
+    if (raw === "") {
+      data.customDomain = null;
+    } else {
+      if (!user?.vip) {
+        return NextResponse.json({ error: "دامنه اختصاصی فقط مخصوص کاربران VIP است." }, { status: 403 });
+      }
+      const domain = normalizeDomain(raw);
+      if (!isValidDomain(domain)) {
+        return NextResponse.json({ error: "دامنه معتبر نیست." }, { status: 400 });
+      }
+      if (domain !== page.customDomain && (await domainTaken(domain))) {
+        return NextResponse.json({ error: "این دامنه قبلاً ثبت شده است." }, { status: 409 });
+      }
+      data.customDomain = domain;
+    }
+  }
+
+  if (Object.keys(data).length === 0) {
+    return NextResponse.json({ error: "تغییری ارسال نشده." }, { status: 400 });
+  }
+
+  await prisma.hostedPage.update({ where: { slug }, data });
   return NextResponse.json({ ok: true });
 }
 

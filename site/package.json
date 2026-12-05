@@ -2,6 +2,14 @@
   "name": "site",
   "version": "0.1.0",
   "private": true,
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Safari versions",
+    "last 2 iOS versions",
+    "last 2 Firefox versions",
+    "last 2 Edge versions",
+    "not dead"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/build-php-runtime.mjs && prisma generate && next build",

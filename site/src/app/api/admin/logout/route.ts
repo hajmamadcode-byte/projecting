@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { clearAdminCookie } from "@/lib/auth";
+import { clearSessionCookie } from "@/lib/auth";
 import { assertSameOrigin } from "@/lib/csrf";
 
 /** POST /api/admin/logout — خروج از پنل مدیریت */
@@ -7,6 +7,6 @@ export async function POST(request: NextRequest) {
   if (!assertSameOrigin(request)) {
     return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 403 });
   }
-  await clearAdminCookie();
+  await clearSessionCookie();
   return NextResponse.json({ ok: true });
 }
