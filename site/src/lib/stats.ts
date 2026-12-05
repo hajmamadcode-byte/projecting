@@ -39,3 +39,12 @@ export async function getAllReviews() {
     include: { user: { select: { name: true, email: true } } },
   });
 }
+
+/** تعداد صفحات و پروژه‌های منتشرشده (بدون مسدودشده). */
+export async function getPublishedCount() {
+  const [pages, projects] = await Promise.all([
+    prisma.hostedPage.count({ where: { blocked: false } }),
+    prisma.siteProject.count({ where: { blocked: false } }),
+  ]);
+  return pages + projects;
+}

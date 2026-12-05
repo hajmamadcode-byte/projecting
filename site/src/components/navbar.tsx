@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, LayoutDashboard, LogOut, Sparkles, Ticket } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,6 +16,10 @@ import {
   PythonHostIcon,
   AboutIcon,
   RulesIcon,
+  DashboardIcon,
+  TicketIcon,
+  LogoutIcon,
+  SparklesIcon,
 } from "@/components/icons";
 
 type PublicUser = { name: string; email: string } | null;
@@ -78,7 +82,7 @@ export function Navbar() {
         {/* لوگو */}
         <Link href="/" className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/30">
-            <Sparkles className="h-5 w-5" />
+            <SparklesIcon className="h-5 w-5" />
           </span>
           <span className="text-lg font-extrabold tracking-tight">
             آرمان<span className="text-gradient">وب</span>
@@ -116,7 +120,7 @@ export function Navbar() {
                 size="sm"
                 onClick={() => router.push("/dashboard")}
               >
-                <LayoutDashboard className="h-4 w-4" />
+                <DashboardIcon className="h-4 w-4" />
                 داشبورد
               </Button>
               <Button
@@ -124,11 +128,11 @@ export function Navbar() {
                 size="sm"
                 onClick={() => router.push("/dashboard/tickets")}
               >
-                <Ticket className="h-4 w-4" />
+                <TicketIcon className="h-4 w-4" />
                 تیکت
               </Button>
               <Button variant="ghost" size="sm" onClick={logout}>
-                <LogOut className="h-4 w-4" />
+                <LogoutIcon className="h-4 w-4" />
                 خروج
               </Button>
             </div>
@@ -198,7 +202,7 @@ export function Navbar() {
                       router.push("/dashboard");
                     }}
                   >
-                    <LayoutDashboard className="h-4 w-4" /> داشبورد
+                    <DashboardIcon className="h-4 w-4" /> داشبورد
                   </Button>
                   <Button
                     variant="outline"
@@ -207,10 +211,10 @@ export function Navbar() {
                       router.push("/dashboard/tickets");
                     }}
                   >
-                    <Ticket className="h-4 w-4" /> تیکت
+                    <TicketIcon className="h-4 w-4" /> تیکت
                   </Button>
                   <Button variant="outline" onClick={logout}>
-                    <LogOut className="h-4 w-4" /> خروج
+                    <LogoutIcon className="h-4 w-4" /> خروج
                   </Button>
                 </>
               ) : (

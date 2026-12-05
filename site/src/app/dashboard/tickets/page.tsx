@@ -9,7 +9,7 @@ export default function TicketsPage() {
     <div className="mx-auto max-w-3xl">
       <div className="mb-6 flex items-center gap-2 rounded-xl bg-blue-500/10 px-4 py-3 text-xs text-blue-400">
         <LifeBuoy className="h-4 w-4" />
-        تیکت‌های شما در مدت ۲۴ ساعت پاسخ داده می‌شود.
+        تیکت‌های شما ظرف ۲۴ ساعت پاسخ داده خواهد شد.
       </div>
       <UserTickets />
     </div>
