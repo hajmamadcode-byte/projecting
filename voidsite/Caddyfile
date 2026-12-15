@@ -1,0 +1,19 @@
+:{$PORT:80} {
+	root * /app
+	encode zstd gzip
+
+	@panel path /panel
+	rewrite @panel /panel.php
+	@shop path /shop
+	rewrite @shop /shop.php
+	@login path /login
+	rewrite @login /login.php
+	@register path /register
+	rewrite @register /register.php
+	@admin path /admin /admin/
+	rewrite @admin /admin/index.php
+	@adminclean path /admin/tickets /admin/products /admin/settings /admin/login
+	rewrite @adminclean {path}.php
+
+	php_server
+}

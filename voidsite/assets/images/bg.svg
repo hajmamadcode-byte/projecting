@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#14171d"/>
+<radialGradient id="g1" cx="50%" cy="0%" r="80%"><stop offset="0%" stop-color="#2b2752"/><stop offset="55%" stop-color="#171a21"/><stop offset="100%" stop-color="#0d0f13"/></radialGradient>
+<rect width="1600" height="900" fill="url(#g1)"/>
+<g fill="#ffffff">
+<circle cx="120" cy="140" r="2" opacity=".7"/><circle cx="340" cy="80" r="1.5" opacity=".5"/><circle cx="620" cy="180" r="2" opacity=".8"/><circle cx="900" cy="110" r="1.5" opacity=".6"/><circle cx="1180" cy="200" r="2" opacity=".7"/><circle cx="1450" cy="90" r="1.5" opacity=".5"/><circle cx="250" cy="320" r="1.5" opacity=".4"/><circle cx="760" cy="300" r="2" opacity=".6"/><circle cx="1320" cy="340" r="1.5" opacity=".5"/><circle cx="480" cy="520" r="1.5" opacity=".35"/><circle cx="1080" cy="560" r="2" opacity=".4"/>
+</g>
+<g fill="#ffd166" opacity=".8"><path d="M800 120 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z"/><path d="M300 640 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z" opacity=".6"/><path d="M1250 660 l10 24 24 10 -24 10 -10 24 -10 -24 -24 -10 24 -10z" opacity=".6"/></g>
+<path d="M0 760 L400 620 L800 720 L1200 600 L1600 700 V900 H0Z" fill="#0a0c10" opacity=".65"/>
+</svg>

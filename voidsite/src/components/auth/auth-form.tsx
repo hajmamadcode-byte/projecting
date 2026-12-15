@@ -1,0 +1,146 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Input, Label } from "@/components/ui/input";
+import { SpinnerIcon, CheckIcon, LogoIcon } from "@/components/icons";
+
+export function AuthForm({ mode }: { mode: "login" | "register" }) {
+  const router = useRouter();
+  const isRegister = mode === "register";
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      const url = isRegister ? "/api/auth/register" : "/api/auth/login";
+      const payload = isRegister ? { username, email: email || undefined, password } : { username, password };
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error ?? "خطایی رخ داد؛ دوباره تلاش کنید.");
+        return;
+      }
+      if (isRegister) {
+        router.push("/panel");
+      } else {
+        router.push(data.role === "admin" ? "/admin" : "/panel");
+      }
+      router.refresh();
+    } catch {
+      setError("ارتباط با سرور برقرار نشد.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-md px-4">
+      <div className="glass glow-primary rounded-4xl p-7 sm:p-8">
+        <div className="text-center">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/30">
+            <LogoIcon className="h-7 w-7" />
+          </span>
+          <h1 className="mt-4 text-2xl font-black">
+            {isRegister ? "ساخت حساب در وید استار" : "ورود به وید استار"}
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {isRegister
+              ? "با نام کاربری ماینکرفت خودتان ثبت‌نام کنید."
+              : "با نام کاربری ماینکرفت خودتان وارد شوید."}
+          </p>
+        </div>
+
+        <form onSubmit={submit} className="mt-7 space-y-4">
+          <div>
+            <Label htmlFor="username">نام کاربری ماینکرفت</Label>
+            <Input
+              id="username"
+              dir="ltr"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Steve_2024"
+              required
+              autoComplete="username"
+            />
+            {isRegister && (
+              <p className="mt-1.5 text-[11px] text-muted-foreground">
+                ۳ تا ۱۶ کاراکتر؛ فقط حروف انگلیسی، عدد و _ (دقیقاً مثل نام داخل بازی)
+              </p>
+            )}
+          </div>
+
+          {isRegister && (
+            <div>
+              <Label htmlFor="email">ایمیل (اختیاری)</Label>
+              <Input
+                id="email"
+                type="email"
+                dir="ltr"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                autoComplete="email"
+              />
+            </div>
+          )}
+
+          <div>
+            <Label htmlFor="password">رمز عبور</Label>
+            <Input
+              id="password"
+              type="password"
+              dir="ltr"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={isRegister ? "حداقل ۸ کاراکتر" : "رمز عبور"}
+              required
+              autoComplete={isRegister ? "new-password" : "current-password"}
+            />
+          </div>
+
+          {error && (
+            <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+              {error}
+            </p>
+          )}
+
+          <Button type="submit" size="lg" className="w-full" disabled={loading}>
+            {loading ? <SpinnerIcon className="h-5 w-5 animate-spin" /> : <CheckIcon className="h-5 w-5" />}
+            {isRegister ? "ثبت‌نام و ورود" : "ورود"}
+          </Button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          {isRegister ? (
+            <>
+              حساب دارید؟{" "}
+              <Link href="/login" className="font-medium text-primary hover:underline">
+                وارد شوید
+              </Link>
+            </>
+          ) : (
+            <>
+              حساب ندارید؟{" "}
+              <Link href="/register" className="font-medium text-primary hover:underline">
+                ثبت‌نام کنید
+              </Link>
+            </>
+          )}
+        </p>
+      </div>
+    </div>
+  );
+}

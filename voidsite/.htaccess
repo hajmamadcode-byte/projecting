@@ -1,0 +1,22 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^panel/?$ panel.php [QSA,L]
+RewriteRule ^shop/?$ shop.php [QSA,L]
+RewriteRule ^login/?$ login.php [QSA,L]
+RewriteRule ^register/?$ register.php [QSA,L]
+RewriteRule ^admin/?$ admin/index.php [QSA,L]
+RewriteRule ^admin/tickets/?$ admin/tickets.php [QSA,L]
+RewriteRule ^admin/products/?$ admin/products.php [QSA,L]
+RewriteRule ^admin/settings/?$ admin/settings.php [QSA,L]
+RewriteRule ^admin/login/?$ admin/login.php [QSA,L]
+
+<FilesMatch "^\.env">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(sql|md)$">
+  Require all denied
+</FilesMatch>
+
+Options -Indexes

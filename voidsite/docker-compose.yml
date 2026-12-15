@@ -1,0 +1,37 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_DRIVER: mysql
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: voidstarmc
+      DB_USER: voidstar
+      DB_PASS: change-me-strong-password
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/var/www/html/uploads
+      - ./config/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: change-me-root-password
+      MYSQL_DATABASE: voidstarmc
+      MYSQL_USER: voidstar
+      MYSQL_PASSWORD: change-me-strong-password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql_data:
+  uploads:

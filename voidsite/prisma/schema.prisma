@@ -1,0 +1,77 @@
+// Prisma Schema — VoidStarMc (PostgreSQL)
+// همه کوئری‌ها به‌صورت Prepared Statement توسط Prisma اجرا می‌شوند (ضد SQLi)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// کاربر بازیکن — نام کاربری ماینکرفت شناسه اصلی است
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique // نام کاربری ماینکرفت (۳ تا ۱۶ کاراکتر)
+  email        String?  @unique // اختیاری — برای تماس
+  passwordHash String
+  role         String   @default("user") // user | admin
+  banned       Boolean  @default(false)
+  warning      String? // اخطار مدیر برای نمایش در پنل کاربر
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  lastSeen     DateTime @default(now())
+
+  tickets Ticket[]
+  replies TicketReply[]
+}
+
+// تیکت پشتیبانی — هر کاربر حداکثر ۳ تیکت فعال (open/answered) می‌تواند داشته باشد
+model Ticket {
+  id        String   @id @default(cuid())
+  subject   String
+  status    String   @default("open") // open | answered | closed
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  replies TicketReply[]
+}
+
+// پیام‌های چت تیکت (کاربر یا ادمین) + تصویر پیوست اختیاری (حداکثر ۱۰MB، به‌صورت Data URL)
+model TicketReply {
+  id         String   @id @default(cuid())
+  message    String
+  image      String? // Data URL تصویر (data:image/...;base64,...)
+  authorRole String   @default("user") // user | admin
+  createdAt  DateTime @default(now())
+
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  ticketId String
+
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId String?
+}
+
+// محصولات فروشگاه — قیمت به تومان، لینک خرید مستقیم
+model Product {
+  id           String   @id @default(cuid())
+  name         String
+  description  String   @default("")
+  price        Int // قیمت به تومان (عدد صحیح)
+  imageUrl     String   @default("")
+  purchaseUrl  String // لینک مستقیم خرید (درگاه/لینک خارجی)
+  active       Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// تنظیمات سراسری سایت و CMS (کلید/مقدار)
+model Setting {
+  key   String @id
+  value String
+}
