@@ -12,32 +12,32 @@ function getSecret(): Uint8Array {
   return new TextEncoder().encode(secret);
 }
 
-/** هش رمز عبور بخش دانلود توسعه‌دهنده — در متغیر محیطی DEV_PASSWORD_HASH ذخیره می‌شود */
+/** هش رمز عبور بخش آپلود توسعه‌دهنده — در متغیر محیطی DEV_PASSWORD_HASH ذخیره می‌شود */
 export function getDevPasswordHash(): string | null {
   const hash = process.env.DEV_PASSWORD_HASH;
   return hash && hash.length > 20 ? hash : null;
 }
 
-/** ساخت توکن کوتاه‌مدت دسترسی دانلود */
+/** ساخت توکن کوتاه‌مدت دسترسی آپلود */
 export async function signDevToken(): Promise<string> {
-  return new SignJWT({ purpose: "dev-download" })
+  return new SignJWT({ purpose: "dev-upload" })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${DEV_MAX_AGE}s`)
     .sign(getSecret());
 }
 
-/** بررسی توکن دسترسی دانلود */
+/** بررسی توکن دسترسی آپلود */
 export async function verifyDevToken(token: string): Promise<boolean> {
   try {
     const { payload } = await jwtVerify(token, getSecret());
-    return payload.purpose === "dev-download";
+    return payload.purpose === "dev-upload";
   } catch {
     return false;
   }
 }
 
-/** ذخیره کوکی دسترسی دانلود (httpOnly) */
+/** ذخیره کوکی دسترسی آپلود (httpOnly) */
 export async function setDevCookie(token: string) {
   const store = await cookies();
   store.set(DEV_COOKIE, token, {
@@ -49,7 +49,7 @@ export async function setDevCookie(token: string) {
   });
 }
 
-/** آیا درخواست جاری دسترسی معتبر دانلود دارد؟ */
+/** آیا درخواست جاری دسترسی معتبر آپلود دارد؟ */
 export async function hasDevAccess(): Promise<boolean> {
   const store = await cookies();
   const token = store.get(DEV_COOKIE)?.value;

@@ -43,7 +43,7 @@ export function DevGate() {
         </span>
         <h1 className="mt-4 text-2xl font-black">بخش توسعه‌دهنده</h1>
         <p className="mt-2 text-sm leading-7 text-muted-foreground">
-          برای دریافت سورس‌کد کامل سایت (فرانت‌اند و بک‌اند)، رمز دسترسی را وارد کنید.
+          برای آپلود سورس‌کد اصلاح‌شده سایت (فایل ZIP)، رمز دسترسی را وارد کنید.
         </p>
       </div>
 
@@ -70,7 +70,7 @@ export function DevGate() {
 
         <Button type="submit" size="lg" className="w-full" disabled={loading}>
           {loading ? <SpinnerIcon className="h-5 w-5 animate-spin" /> : <CheckIcon className="h-5 w-5" />}
-          ورود و دریافت سورس‌کد
+          ورود به بخش آپلود سورس
         </Button>
       </div>
     </form>

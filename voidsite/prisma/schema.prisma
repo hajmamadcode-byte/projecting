@@ -75,3 +75,12 @@ model Setting {
   key   String @id
   value String
 }
+
+// سورس‌کد آپلودشده توسط توسعه‌دهنده در بخش /dev — فقط آخرین نسخه نگهداری می‌شود
+model DevUpload {
+  id        Int      @id @default(autoincrement())
+  name      String // نام فایل ZIP آپلودشده
+  size      Int // حجم فایل به بایت
+  data      Bytes // محتوای فایل ZIP
+  createdAt DateTime @default(now())
+}
