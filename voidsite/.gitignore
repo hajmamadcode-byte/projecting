@@ -4,6 +4,11 @@ node_modules/
 .env.local
 dist/
 *.log
+.vercel/
+*.tsbuildinfo
+private/
 
 .vercel/
 *.tsbuildinfo
+.vercel
+.env*
