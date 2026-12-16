@@ -18,15 +18,15 @@ export const metadata: Metadata = {
   keywords: ["وید استار", "VoidStarMc", "سرور ماینکرفت", "ماینکرفت فارسی", "Minecraft server"],
   authors: [{ name: "VoidStarMc" }],
   openGraph: {
-    title: "وید استار امسی | سرور ماینکرفت فارسی",
-    description: "سرور ماینکرفت فارسی‌زبان؛ ایونت هفتگی، فروشگاه و پشتیبانی سریع.",
+    title: "VoidStarMC | دنیای بعدی ماینکرفت",
+    description: "به دنیای VoidStarMC بپیوندید؛ تجربه‌ای فارسی از ماینکرفت با فروشگاه و پشتیبانی اختصاصی.",
     locale: "fa_IR",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b10",
+  themeColor: "#08090d",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

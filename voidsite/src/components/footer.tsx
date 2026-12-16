@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { getSettings } from "@/lib/settings";
 import { LogoIcon, HomeIcon, ShopIcon, PanelIcon, TicketIcon } from "@/components/icons";
 import { CopyIp } from "@/components/copy-ip";
 
@@ -16,8 +15,7 @@ const cols = [
 ];
 
 export async function Footer() {
-  const settings = await getSettings().catch(() => null);
-  const ip = settings?.server_ip || "play.voidstarmc.ir";
+  const ip = "voidstarmc.spwn.ir:7717";
 
   return (
     <footer className="relative mt-24 border-t border-border/60">

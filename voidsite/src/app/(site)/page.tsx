@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { getSettings, getPlayerCount, parseFeatures } from "@/lib/settings";
-import { formatToman, toPersianDigits } from "@/lib/utils";
+import { getSettings, parseFeatures } from "@/lib/settings";
+import { formatToman } from "@/lib/utils";
 import { CopyIp } from "@/components/copy-ip";
+import { LiveServerStatus } from "@/components/server/live-status";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import {
-  UsersIcon,
   GamepadIcon,
   ShopIcon,
   ShieldIcon,
@@ -21,17 +21,14 @@ export const dynamic = "force-dynamic";
 async function loadData() {
   const settings = await getSettings().catch(() => null);
   if (!settings) return null;
-  const [players, products] = await Promise.all([
-    getPlayerCount(settings).catch(() => ({ count: null, online: false })),
-    prisma.product
+  const products = await prisma.product
       .findMany({
         where: { active: true },
         orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
         take: 4,
       })
-      .catch(() => []),
-  ]);
-  return { settings, players, products, features: parseFeatures(settings.features_json) };
+      .catch(() => []);
+  return { settings, products, features: parseFeatures(settings.features_json) };
 }
 
 export default async function HomePage() {
@@ -48,12 +45,12 @@ export default async function HomePage() {
     );
   }
 
-  const { settings, players, products, features } = data;
+  const { settings, products, features } = data;
 
   return (
     <>
       {/* قهرمان صفحه */}
-      <section className="relative overflow-hidden">
+      <section className="home-hero relative overflow-hidden">
         {settings.hero_bg_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -72,12 +69,8 @@ export default async function HomePage() {
         <div className="relative mx-auto max-w-4xl px-4 pb-20 pt-10 text-center lg:pt-16">
           <Reveal>
             <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs text-muted-foreground">
-              <span className={`h-2 w-2 rounded-full ${players.online ? "animate-pulse bg-emerald-400" : "bg-amber-400"}`} />
-              {players.online
-                ? `سرور آنلاین — ${players.count !== null ? toPersianDigits(players.count) : "—"} بازیکن در بازی`
-                : players.count !== null
-                  ? `${toPersianDigits(players.count)} بازیکن آنلاین`
-                  : "وضعیت سرور در حال بررسی…"}
+              <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+              شبکه Minecraft وید استار
             </span>
           </Reveal>
 
@@ -109,9 +102,11 @@ export default async function HomePage() {
 
           <Reveal delay={0.3}>
             <div className="mt-9 flex justify-center">
-              <CopyIp ip={settings.server_ip} large />
+              <CopyIp ip="voidstarmc.spwn.ir:7717" large />
             </div>
           </Reveal>
+
+          <LiveServerStatus />
 
           <Reveal delay={0.4}>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -130,14 +125,6 @@ export default async function HomePage() {
             </div>
           </Reveal>
 
-          {players.count !== null && (
-            <Reveal delay={0.5}>
-              <p className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                <UsersIcon className="h-4 w-4 text-primary" />
-                هم‌اکنون {toPersianDigits(players.count)} بازیکن در سرور آنلاین هستند.
-              </p>
-            </Reveal>
-          )}
         </div>
       </section>
 

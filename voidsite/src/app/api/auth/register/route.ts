@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { hashPassword, signSession, setSessionCookie } from "@/lib/auth";
 import { assertSameOrigin } from "@/lib/csrf";
-import { guard, rateKey } from "@/lib/guard";
+import { guard } from "@/lib/guard";
 import { registerSchema } from "@/lib/validation";
 
 export async function POST(request: NextRequest) {
@@ -47,14 +48,24 @@ export async function POST(request: NextRequest) {
   }
 
   const passwordHash = await hashPassword(password);
-  const user = await prisma.user.create({
-    data: { username, email: cleanEmail, passwordHash },
-    select: { id: true, username: true, role: true },
-  });
+  let user;
+  try {
+    user = await prisma.user.create({
+      data: { username, email: cleanEmail, passwordHash },
+      select: { id: true, username: true, role: true },
+    });
+  } catch (error) {
+    // The unique constraint is the final authority when two registrations race.
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return NextResponse.json(
+        { error: "این نام کاربری (یا ایمیل) قبلاً ثبت شده است." },
+        { status: 409 },
+      );
+    }
+    throw error;
+  }
 
   const token = await signSession({ uid: user.id, username: user.username, role: user.role });
   await setSessionCookie(token);
-  void rateKey(request, "register");
-
   return NextResponse.json({ ok: true, username: user.username });
 }

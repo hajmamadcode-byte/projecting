@@ -6,10 +6,13 @@ import { NextRequest } from "next/server";
  */
 export function assertSameOrigin(request: NextRequest): boolean {
   const origin = request.headers.get("origin");
-  if (!origin) return true;
+  const host = request.headers.get("host");
+  // State-changing browser requests must explicitly identify their origin.
+  // Accepting a missing Origin silently weakens the cookie-based CSRF boundary.
+  if (!origin || !host) return false;
   try {
-    const originHost = new URL(origin).host;
-    return originHost === request.headers.get("host");
+    const parsed = new URL(origin);
+    return (parsed.protocol === "https:" || parsed.protocol === "http:") && parsed.host === host;
   } catch {
     return false;
   }

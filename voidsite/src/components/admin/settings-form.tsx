@@ -78,7 +78,7 @@ export function SettingsForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <Label>آی‌پی سرور (نمایش به کاربران با دکمه کپی)</Label>
-          <Input dir="ltr" value={form.server_ip} onChange={(e) => set("server_ip")(e.target.value)} placeholder="play.voidstarmc.ir" />
+          <Input dir="ltr" value={form.server_ip} onChange={(e) => set("server_ip")(e.target.value)} placeholder="voidstarmc.spwn.ir:7717" />
         </div>
         <div>
           <Label>نام سرور</Label>
@@ -140,7 +140,7 @@ export function SettingsForm() {
           <ServerIcon className="h-4 w-4 text-primary" />
           پیش‌نمایش آی‌پی برای کاربران
         </p>
-        <CopyIp ip={form.server_ip || "play.voidstarmc.ir"} />
+        <CopyIp ip={form.server_ip || "voidstarmc.spwn.ir:7717"} />
       </div>
 
       {error && <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">{error}</p>}

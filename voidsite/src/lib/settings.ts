@@ -12,7 +12,7 @@ export type SiteSettings = {
 };
 
 const DEFAULTS: SiteSettings = {
-  server_ip: "play.voidstarmc.ir",
+  server_ip: "voidstarmc.spwn.ir:7717",
   server_name: "وید استار امسی",
   hero_title: "به وید استار خوش آمدید",
   hero_subtitle:

@@ -184,3 +184,167 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   VoidStarMC / visual system refresh
+   A restrained, editorial dark UI with a warmer violet signal and crisp depth.
+---------------------------------------------------------------------------- */
+:root {
+  --background: #08090d;
+  --foreground: #f3f2f8;
+  --card: #101119;
+  --card-foreground: #f3f2f8;
+  --muted: #171923;
+  --muted-foreground: #a0a2b3;
+  --primary: #9a72ff;
+  --primary-foreground: #fff;
+  --accent: #6f7cff;
+  --gold: #f0c879;
+  --border: rgba(196, 184, 255, .13);
+  --ring: #a78bfa;
+  --glass-bg: rgba(17, 18, 28, .76);
+  --glass-border: rgba(211, 199, 255, .13);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(108, 76, 190, .16), transparent 42rem),
+    radial-gradient(ellipse at 100% 48%, rgba(65, 77, 160, .07), transparent 36rem),
+    var(--background);
+}
+
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+a { text-underline-offset: 4px; }
+
+/* Fixed navigation reads as a deliberate floating control, not a template bar. */
+header.fixed { padding-inline: 1rem; }
+header.fixed nav {
+  max-width: 1180px;
+  border: 1px solid rgba(216, 205, 255, .12);
+  background: rgba(10, 11, 17, .78);
+  box-shadow: 0 16px 55px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.035);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+}
+header.fixed nav ul a {
+  display: flex;
+  width: auto;
+  min-width: 46px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: 0 .85rem;
+  border-color: transparent;
+  background: transparent;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 650;
+}
+header.fixed nav ul a[aria-current="page"],
+header.fixed nav ul a:hover {
+  border-color: rgba(167,139,250,.2);
+  background: rgba(154,114,255,.12);
+}
+
+/* Home hero */
+.home-hero {
+  isolation: isolate;
+  min-height: 610px;
+  display: grid;
+  align-items: center;
+  padding-block: 2rem 5.5rem;
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(76vw, 850px);
+  aspect-ratio: 1;
+  top: -34%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123, 86, 220, .2), rgba(75, 73, 160, .07) 36%, transparent 68%);
+  filter: blur(12px);
+}
+.home-hero > div.relative.mx-auto { max-width: 980px; padding-top: 3.2rem; }
+.home-hero h1 {
+  max-width: 900px;
+  margin-inline: auto;
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  line-height: 1.2;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.home-hero p { text-wrap: pretty; }
+.home-hero .glass.inline-flex {
+  padding: .65rem 1rem;
+  border-radius: 999px;
+  background: rgba(19,20,31,.7);
+  border-color: rgba(191,174,255,.18);
+}
+.home-hero .mt-9 > div { filter: drop-shadow(0 18px 34px rgba(108,76,190,.2)); }
+.home-hero a, main section a { text-decoration: none; }
+
+/* Shared surfaces */
+.glass {
+  border-color: var(--glass-border);
+  background: linear-gradient(145deg, rgba(23,24,36,.82), rgba(13,14,21,.78));
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 16px 50px rgba(0,0,0,.13);
+}
+main section:not(.home-hero) h2 { letter-spacing: -.035em; text-wrap: balance; }
+main section:not(.home-hero) > div > .glass,
+main section:not(.home-hero) .grid > div > .glass {
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 20px 55px rgba(0,0,0,.12);
+}
+main section .group.glass {
+  position: relative;
+  border-radius: 1.5rem;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+main section .group.glass:hover {
+  border-color: rgba(167,139,250,.38);
+  box-shadow: 0 24px 70px rgba(0,0,0,.28), 0 0 35px rgba(124,92,220,.08);
+}
+main section .group.glass img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+main section .group.glass:hover img { transform: scale(1.045); }
+
+/* Buttons: tactile, consistent, and not overly glossy. */
+button, [role="button"] { transition: transform .2s ease, filter .2s ease, border-color .2s ease; }
+button:active, [role="button"]:active { transform: translateY(1px) scale(.985); }
+
+/* Inputs and dashboard cards */
+input, textarea, select {
+  border-color: rgba(194,184,230,.18) !important;
+  background-color: rgba(8,9,15,.58) !important;
+  color: var(--foreground) !important;
+}
+input::placeholder, textarea::placeholder { color: #77798b !important; }
+input:focus, textarea:focus, select:focus {
+  border-color: rgba(167,139,250,.68) !important;
+  box-shadow: 0 0 0 3px rgba(154,114,255,.11) !important;
+  outline: none;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(180deg, transparent, rgba(15,15,24,.56));
+  border-color: rgba(196,184,255,.1) !important;
+}
+
+/* Shop and account pages get the same premium surface language. */
+main > div.mx-auto.max-w-6xl,
+main > div.mx-auto.max-w-5xl { padding-top: 2.2rem; }
+main .text-gradient {
+  background-image: linear-gradient(105deg, #c2a8ff 0%, #9274ff 46%, #7d9bff 100%);
+}
+
+@media (max-width: 767px) {
+  header.fixed { padding-inline: .65rem; }
+  header.fixed nav { border-radius: 1.4rem; }
+  .home-hero { min-height: 570px; padding-block: 1rem 3.5rem; }
+  .home-hero > div.relative.mx-auto { padding-top: 2rem; }
+  .home-hero h1 { font-size: clamp(2.45rem, 12vw, 4rem); }
+  main section:not(.home-hero) { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+}

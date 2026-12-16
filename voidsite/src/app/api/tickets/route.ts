@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { assertSameOrigin } from "@/lib/csrf";
@@ -52,31 +53,46 @@ export async function POST(request: NextRequest) {
   const img = validateImageDataUrl(parsed.data.image);
   if (!img.ok) return NextResponse.json({ error: img.error }, { status: 400 });
 
-  const activeCount = await prisma.ticket.count({
-    where: { userId: user.id, status: { in: [...ACTIVE_STATUSES] } },
-  });
-  if (activeCount >= MAX_ACTIVE_TICKETS) {
-    return NextResponse.json(
-      { error: `حداکثر ${MAX_ACTIVE_TICKETS} تیکت فعال می‌توانید داشته باشید. ابتدا یکی را ببندید.` },
-      { status: 400 },
-    );
-  }
+  let ticket;
+  try {
+    // Serializable isolation prevents simultaneous requests from exceeding the active-ticket cap.
+    ticket = await prisma.$transaction(async (tx) => {
+      const activeCount = await tx.ticket.count({
+        where: { userId: user.id, status: { in: [...ACTIVE_STATUSES] } },
+      });
+      if (activeCount >= MAX_ACTIVE_TICKETS) throw new Error("ACTIVE_TICKET_LIMIT");
 
-  const ticket = await prisma.ticket.create({
-    data: {
-      subject: parsed.data.subject.trim(),
-      userId: user.id,
-      replies: {
-        create: {
-          message: parsed.data.message.trim(),
-          image: img.value,
-          authorRole: "user",
+      return tx.ticket.create({
+        data: {
+          subject: parsed.data.subject.trim(),
           userId: user.id,
+          replies: {
+            create: {
+              message: parsed.data.message.trim(),
+              image: img.value,
+              authorRole: "user",
+              userId: user.id,
+            },
+          },
         },
-      },
-    },
-    include: { replies: true },
-  });
+        include: { replies: true },
+      });
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+  } catch (error) {
+    if (error instanceof Error && error.message === "ACTIVE_TICKET_LIMIT") {
+      return NextResponse.json(
+        { error: `حداکثر ${MAX_ACTIVE_TICKETS} تیکت فعال می‌توانید داشته باشید. ابتدا یکی را ببندید.` },
+        { status: 400 },
+      );
+    }
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
+      return NextResponse.json(
+        { error: "درخواست هم‌زمانی ثبت شد؛ لطفاً دوباره تلاش کنید." },
+        { status: 409 },
+      );
+    }
+    throw error;
+  }
 
   return NextResponse.json({ ok: true, ticket });
 }

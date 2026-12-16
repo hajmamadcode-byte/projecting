@@ -13,6 +13,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loginMethod, setLoginMethod] = useState<"password" | "minecraft-code">("password");
+  const [minecraftCode, setMinecraftCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -21,8 +23,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     setError("");
     setLoading(true);
     try {
-      const url = isRegister ? "/api/auth/register" : "/api/auth/login";
-      const payload = isRegister ? { username, email: email || undefined, password } : { username, password };
+      const url = isRegister ? "/api/auth/register" : loginMethod === "minecraft-code" ? "/api/auth/minecraft" : "/api/auth/login";
+      const payload = isRegister ? { username, email: email || undefined, password } : loginMethod === "minecraft-code" ? { code: minecraftCode } : { username, password };
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -64,7 +66,14 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </div>
 
         <form onSubmit={submit} className="mt-7 space-y-4">
-          <div>
+          {!isRegister && (
+            <div className="grid grid-cols-2 gap-2 rounded-xl bg-background/50 p-1">
+              <button type="button" onClick={() => { setLoginMethod("password"); setError(""); }} className={`rounded-lg px-3 py-2 text-xs font-bold transition ${loginMethod === "password" ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground"}`}>ورود با رمز سایت</button>
+              <button type="button" onClick={() => { setLoginMethod("minecraft-code"); setError(""); }} className={`rounded-lg px-3 py-2 text-xs font-bold transition ${loginMethod === "minecraft-code" ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground"}`}>ورود با حساب بازی</button>
+            </div>
+          )}
+
+          {(isRegister || loginMethod === "password") && <div>
             <Label htmlFor="username">نام کاربری ماینکرفت</Label>
             <Input
               id="username"
@@ -80,7 +89,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                 ۳ تا ۱۶ کاراکتر؛ فقط حروف انگلیسی، عدد و _ (دقیقاً مثل نام داخل بازی)
               </p>
             )}
-          </div>
+          </div>}
 
           {isRegister && (
             <div>
@@ -97,7 +106,13 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             </div>
           )}
 
-          <div>
+          {!isRegister && loginMethod === "minecraft-code" ? (
+            <div>
+              <Label htmlFor="minecraft-code">کد یک‌بارمصرف داخل بازی</Label>
+              <Input id="minecraft-code" dir="ltr" inputMode="numeric" maxLength={8} value={minecraftCode} onChange={(e) => setMinecraftCode(e.target.value.replace(/\D/g, "").slice(0, 8))} placeholder="12345678" required />
+              <p className="mt-2 text-xs leading-6 text-muted-foreground">در Lobby وارد سرور شو، با AuthMe لاگین کن و دستور <code dir="ltr">/mineweblink code</code> را اجرا کن. کد نمایش‌داده‌شده را اینجا وارد کن.</p>
+            </div>
+          ) : <div>
             <Label htmlFor="password">رمز عبور</Label>
             <Input
               id="password"
@@ -109,7 +124,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               required
               autoComplete={isRegister ? "new-password" : "current-password"}
             />
-          </div>
+          </div>}
 
           {error && (
             <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">

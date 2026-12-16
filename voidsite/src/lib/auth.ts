@@ -24,6 +24,21 @@ export type SessionPayload = {
 
 type FailRecord = { count: number; lockedUntil: number };
 const loginFails = new Map<string, FailRecord>();
+let lastLoginSweep = 0;
+const MAX_LOGIN_RECORDS = 20_000;
+
+function sweepLoginFailures(now: number) {
+  if (now - lastLoginSweep < 60_000 && loginFails.size < MAX_LOGIN_RECORDS) return;
+  lastLoginSweep = now;
+  for (const [key, record] of loginFails) {
+    if (record.lockedUntil <= now) loginFails.delete(key);
+  }
+  while (loginFails.size >= MAX_LOGIN_RECORDS) {
+    const oldest = loginFails.keys().next().value;
+    if (!oldest) break;
+    loginFails.delete(oldest);
+  }
+}
 
 const MAX_LOGIN_FAILS = 5;
 const LOCKOUT_MS = 15 * 60_000;
@@ -41,6 +56,7 @@ export function isLoginLocked(key: string): { locked: boolean; retryAfter: numbe
 
 export function recordLoginFailure(key: string): void {
   const now = Date.now();
+  sweepLoginFailures(now);
   const rec = loginFails.get(key) ?? { count: 0, lockedUntil: 0 };
   rec.count += 1;
   if (rec.count >= MAX_LOGIN_FAILS) rec.lockedUntil = now + LOCKOUT_MS;

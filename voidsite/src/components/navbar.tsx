@@ -56,7 +56,7 @@ export function Navbar() {
   }
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", scrolled ? "py-2" : "py-4")}>
+    <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", scrolled ? "py-2" : "py-3")}>
       <nav
         className={cn(
           "mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full px-4 transition-all duration-300 md:px-6",
@@ -84,14 +84,16 @@ export function Navbar() {
                 href={l.href}
                 title={l.label}
                 aria-label={l.label}
+                aria-current={pathname === l.href ? "page" : undefined}
                 className={cn(
-                  "glass grid h-11 w-11 place-items-center rounded-2xl transition-all",
+                  "glass flex h-10 items-center justify-center gap-2 rounded-full px-3 text-xs font-semibold transition-all",
                   pathname === l.href
-                    ? "bg-primary/25 text-primary shadow-lg shadow-primary/20"
+                    ? "border-primary/30 bg-primary/15 text-primary shadow-lg shadow-primary/10"
                     : "text-muted-foreground hover:bg-primary/10 hover:text-foreground",
                 )}
               >
-                <l.Icon className="h-5 w-5" />
+                <l.Icon className="h-4 w-4" />
+                <span>{l.label}</span>
               </Link>
             </li>
           ))}

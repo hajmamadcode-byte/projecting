@@ -14,6 +14,7 @@ datasource db {
 model User {
   id           String   @id @default(cuid())
   username     String   @unique // نام کاربری ماینکرفت (۳ تا ۱۶ کاراکتر)
+  minecraftUuid String? @unique // UUID تأییدشده از AuthMe از طریق MineWebLink
   email        String?  @unique // اختیاری — برای تماس
   passwordHash String
   role         String   @default("user") // user | admin
@@ -74,13 +75,4 @@ model Product {
 model Setting {
   key   String @id
   value String
-}
-
-// سورس‌کد آپلودشده توسط توسعه‌دهنده در بخش /dev — فقط آخرین نسخه نگهداری می‌شود
-model DevUpload {
-  id        Int      @id @default(autoincrement())
-  name      String // نام فایل ZIP آپلودشده
-  size      Int // حجم فایل به بایت
-  data      Bytes // محتوای فایل ZIP
-  createdAt DateTime @default(now())
 }
