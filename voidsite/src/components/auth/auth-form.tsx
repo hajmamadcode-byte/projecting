@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
-import { SpinnerIcon, CheckIcon, LogoIcon } from "@/components/icons";
+import { SpinnerIcon, CheckIcon } from "@/components/icons";
+import { Logo } from "@/components/logo";
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const router = useRouter();
@@ -53,7 +54,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       <div className="glass glow-primary rounded-4xl p-7 sm:p-8">
         <div className="text-center">
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/30">
-            <LogoIcon className="h-7 w-7" />
+            <Logo width={48} height={48} className="drop-shadow-sm" />
           </span>
           <h1 className="mt-4 text-2xl font-black">
             {isRegister ? "ساخت حساب در وید استار" : "ورود به وید استار"}

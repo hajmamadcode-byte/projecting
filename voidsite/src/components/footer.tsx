@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { LogoIcon, HomeIcon, ShopIcon, PanelIcon, TicketIcon } from "@/components/icons";
+import { HomeIcon, ShopIcon, PanelIcon, TicketIcon } from "@/components/icons";
 import { CopyIp } from "@/components/copy-ip";
+import { Logo } from "@/components/logo";
 
 const cols = [
   {
@@ -23,7 +24,7 @@ export async function Footer() {
         <div>
           <Link href="/" className="flex items-center gap-2">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-white">
-              <LogoIcon className="h-5 w-5" />
+              <Logo width={28} height={28} className="drop-shadow-sm" />
             </span>
             <span className="text-lg font-extrabold">
               وید استار<span className="text-gradient"> امسی</span>

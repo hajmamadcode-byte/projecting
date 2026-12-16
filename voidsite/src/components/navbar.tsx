@@ -13,10 +13,10 @@ import {
   TicketIcon,
   LoginIcon,
   LogoutIcon,
-  LogoIcon,
   MenuIcon,
   CloseIcon,
 } from "@/components/icons";
+import { Logo } from "@/components/logo";
 
 type PublicUser = { username: string; role: string } | null;
 
@@ -65,7 +65,7 @@ export function Navbar() {
       >
         <Link href="/" className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/30">
-            <LogoIcon className="h-5 w-5" />
+            <Logo width={28} height={28} className="drop-shadow-sm" />
           </span>
           <span className="leading-tight">
             <span className="block text-base font-extrabold tracking-tight">
