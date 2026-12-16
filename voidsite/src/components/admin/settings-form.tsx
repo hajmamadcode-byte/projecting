@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
-import { SpinnerIcon, CheckIcon, SettingsIcon, ServerIcon } from "@/components/icons";
+import { SpinnerIcon, CheckIcon, SettingsIcon, ServerIcon, HomeIcon, ShieldIcon } from "@/components/icons";
 import { CopyIp } from "@/components/copy-ip";
 
 type Settings = {
@@ -15,6 +15,8 @@ type Settings = {
   hero_bg_url: string;
   player_count_fallback: string;
   features_json: string;
+  logo_url: string;
+  favicon_url: string;
 };
 
 export function SettingsForm() {
@@ -108,6 +110,20 @@ export function SettingsForm() {
         <div>
           <Label>پیام اطلاع‌رسانی بالای صفحه (اختیاری)</Label>
           <Input value={form.motd} onChange={(e) => set("motd")(e.target.value)} placeholder="مثلاً ایونت جمعه ساعت ۱۸ برگزار می‌شود" />
+        </div>
+        <div>
+          <Label>آدرس لوگوی سایت (اختیاری)</Label>
+          <Input dir="ltr" value={form.logo_url} onChange={(e) => set("logo_url")(e.target.value)} placeholder="/logo.svg یا https://..." />
+          <p className="mt-1.5 text-[11px] text-muted-foreground">
+            لوگو در نوبار، فوتر و فرم‌ها استفاده می‌شود. خالی = پیش‌فرض /logo.svg
+          </p>
+        </div>
+        <div>
+          <Label>آدرس فاویکن (آیکون تب مرورگر، اختیاری)</Label>
+          <Input dir="ltr" value={form.favicon_url} onChange={(e) => set("favicon_url")(e.target.value)} placeholder="https://.../favicon.ico یا /favicon.ico" />
+          <p className="mt-1.5 text-[11px] text-muted-foreground">
+            برای تب مرورگر. فرمت‌های رایج: .ico، .png، .svg. خالی = بدون فاویکن سفارشی.
+          </p>
         </div>
       </div>
 

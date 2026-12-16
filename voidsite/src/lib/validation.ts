@@ -68,4 +68,6 @@ export const settingsSchema = z.object({
   hero_bg_url: z.union([z.literal(""), safeWebUrl]).optional(),
   player_count_fallback: z.string().trim().max(10).optional(),
   features_json: z.string().max(20000).optional(),
+  logo_url: z.union([z.literal(""), safeWebUrl]).optional(),
+  favicon_url: z.union([z.literal(""), safeWebUrl]).optional(),
 });

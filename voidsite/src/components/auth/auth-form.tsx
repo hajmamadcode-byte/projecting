@@ -7,9 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { SpinnerIcon, CheckIcon } from "@/components/icons";
 import { Logo } from "@/components/logo";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const router = useRouter();
+  const { settings } = useSiteSettings();
   const isRegister = mode === "register";
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -18,6 +20,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [minecraftCode, setMinecraftCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const logoSrc = settings?.logo_url || "/logo.svg";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -53,9 +57,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     <div className="mx-auto w-full max-w-md px-4">
       <div className="glass glow-primary rounded-4xl p-7 sm:p-8">
         <div className="text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/30">
-            <Logo width={48} height={48} className="drop-shadow-sm" />
-          </span>
+          <Logo src={logoSrc} width={56} height={56} className="drop-shadow-sm mx-auto" />
           <h1 className="mt-4 text-2xl font-black">
             {isRegister ? "ساخت حساب در وید استار" : "ورود به وید استار"}
           </h1>

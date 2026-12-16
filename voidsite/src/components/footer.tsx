@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { HomeIcon, ShopIcon, PanelIcon, TicketIcon } from "@/components/icons";
 import { CopyIp } from "@/components/copy-ip";
-import { Logo } from "@/components/logo";
+import { LogoServer as Logo } from "@/components/logo-server";
+import { getSettings } from "@/lib/settings";
 
 const cols = [
   {
@@ -16,16 +17,16 @@ const cols = [
 ];
 
 export async function Footer() {
-  const ip = "voidstarmc.spwn.ir:7717";
+  const settings = await getSettings();
+  const logoSrc = settings.logo_url || "/logo.svg";
+  const ip = settings.server_ip || "voidstarmc.spwn.ir:7717";
 
   return (
     <footer className="relative mt-24 border-t border-border/60">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-white">
-              <Logo width={28} height={28} className="drop-shadow-sm" />
-            </span>
+            <Logo src={logoSrc} width={28} height={28} className="drop-shadow-sm" />
             <span className="text-lg font-extrabold">
               وید استار<span className="text-gradient"> امسی</span>
             </span>

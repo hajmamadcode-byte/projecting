@@ -17,6 +17,7 @@ import {
   CloseIcon,
 } from "@/components/icons";
 import { Logo } from "@/components/logo";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 type PublicUser = { username: string; role: string } | null;
 
@@ -33,6 +34,9 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState<PublicUser>(null);
   const [scrolled, setScrolled] = useState(false);
+  const { settings } = useSiteSettings();
+
+  const logoSrc = settings?.logo_url || "/logo.svg";
 
   useEffect(() => {
     fetch("/api/profile")
@@ -64,9 +68,7 @@ export function Navbar() {
         )}
       >
         <Link href="/" className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/30">
-            <Logo width={28} height={28} className="drop-shadow-sm" />
-          </span>
+          <Logo src={logoSrc} width={32} height={32} className="drop-shadow-sm" />
           <span className="leading-tight">
             <span className="block text-base font-extrabold tracking-tight">
               وید استار<span className="text-gradient"> امسی</span>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Vazirmatn } from "next/font/google";
+import { getSettings } from "@/lib/settings";
 import "./globals.css";
 
 const vazir = Vazirmatn({
@@ -32,9 +33,21 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSettings();
+  const faviconUrl = settings.favicon_url?.trim();
+
   return (
     <html lang="fa" dir="rtl" className="dark">
+      <head>
+        {faviconUrl && (
+          <>
+            <link rel="icon" href={faviconUrl} />
+            <link rel="shortcut icon" href={faviconUrl} />
+            <link rel="apple-touch-icon" href={faviconUrl} />
+          </>
+        )}
+      </head>
       <body className={`${vazir.variable} min-h-screen overflow-x-hidden antialiased`}>
         <noscript>
           <div style={{ padding: "2rem", textAlign: "center", fontFamily: "system-ui" }}>
