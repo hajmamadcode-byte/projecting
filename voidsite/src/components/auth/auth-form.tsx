@@ -7,11 +7,15 @@ import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { SpinnerIcon, CheckIcon } from "@/components/icons";
 import { Logo } from "@/components/logo";
-import { useSiteSettings } from "@/hooks/use-site-settings";
+import { SiteSettings } from "@/lib/settings";
 
-export function AuthForm({ mode }: { mode: "login" | "register" }) {
+interface AuthFormProps {
+  mode: "login" | "register";
+  settings: SiteSettings;
+}
+
+export function AuthForm({ mode, settings }: AuthFormProps) {
   const router = useRouter();
-  const { settings } = useSiteSettings();
   const isRegister = mode === "register";
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");

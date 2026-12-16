@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HomeIcon, ShopIcon, PanelIcon, TicketIcon } from "@/components/icons";
 import { CopyIp } from "@/components/copy-ip";
 import { LogoServer as Logo } from "@/components/logo-server";
-import { getSettings } from "@/lib/settings";
+import { SiteSettings } from "@/lib/settings";
 
 const cols = [
   {
@@ -16,8 +16,11 @@ const cols = [
   },
 ];
 
-export async function Footer() {
-  const settings = await getSettings();
+interface FooterProps {
+  settings: SiteSettings;
+}
+
+export async function Footer({ settings }: FooterProps) {
   const logoSrc = settings.logo_url || "/logo.svg";
   const ip = settings.server_ip || "voidstarmc.spwn.ir:7717";
 

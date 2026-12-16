@@ -17,7 +17,7 @@ import {
   CloseIcon,
 } from "@/components/icons";
 import { Logo } from "@/components/logo";
-import { useSiteSettings } from "@/hooks/use-site-settings";
+import { SiteSettings } from "@/lib/settings";
 
 type PublicUser = { username: string; role: string } | null;
 
@@ -28,13 +28,16 @@ const links = [
   { href: "/panel/tickets", label: "پشتیبانی و تیکت", Icon: TicketIcon },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  settings: SiteSettings;
+}
+
+export function Navbar({ settings }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState<PublicUser>(null);
   const [scrolled, setScrolled] = useState(false);
-  const { settings } = useSiteSettings();
 
   const logoSrc = settings?.logo_url || "/logo.svg";
 
