@@ -1,5 +1,4 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createHash } from "node:crypto";
 
 const NONCE_LENGTH = 32;
 
@@ -12,7 +11,7 @@ function generateNonce(): string {
 const CSP_DIRECTIVES = [
   "default-src 'self'",
   "script-src 'self' 'nonce-{NONCE}' 'strict-dynamic'",
-  "style-src 'self' https://fonts.googleapis.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https: wss:",
@@ -25,30 +24,23 @@ const CSP_DIRECTIVES = [
   "worker-src 'self' blob:",
 ].join("; ");
 
+// Only standardized Permissions-Policy features (widely supported)
 const PERMISSIONS_POLICY = [
   "accelerometer=()",
-  "ambient-light-sensor=()",
   "autoplay=()",
-  "battery=()",
   "camera=()",
-  "cross-origin-isolated=()",
   "display-capture=()",
-  "document-domain=()",
   "encrypted-media=()",
-  "execution-while-not-rendered=()",
-  "execution-while-out-of-viewport=()",
   "fullscreen=(self)",
   "gamepad=()",
   "geolocation=()",
   "gyroscope=()",
   "hid=()",
-  "identity-credentials-get=()",
   "idle-detection=()",
   "local-fonts=()",
   "magnetometer=()",
   "microphone=()",
   "midi=()",
-  "otp-credentials=()",
   "payment=()",
   "picture-in-picture=()",
   "publickey-credentials-get=()",
@@ -68,7 +60,7 @@ const SECURITY_HEADERS: [string, string][] = [
   ["X-DNS-Prefetch-Control", "off"],
   ["Cross-Origin-Opener-Policy", "same-origin"],
   ["Cross-Origin-Resource-Policy", "same-origin"],
-  ["Cross-Origin-Embedder-Policy", "require-corp"],
+  // COEP removed to allow external images (hero background from 4kwallpapers.com)
   ["Permissions-Policy", PERMISSIONS_POLICY],
   ["X-Frame-Options", "SAMEORIGIN"],
   ["X-Permitted-Cross-Domain-Policies", "none"],
