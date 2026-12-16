@@ -12,7 +12,7 @@ function generateNonce(): string {
 const CSP_DIRECTIVES = [
   "default-src 'self'",
   "script-src 'self' 'nonce-{NONCE}' 'strict-dynamic'",
-  "style-src 'self' 'nonce-{NONCE}' https://fonts.googleapis.com",
+  "style-src 'self' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https: wss:",
