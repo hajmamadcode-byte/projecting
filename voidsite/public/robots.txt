@@ -1,6 +1,13 @@
 User-agent: *
 Allow: /
-Disallow: /panel
-Disallow: /admin
+
 Disallow: /api/
+Disallow: /panel/
+Disallow: /admin/
+Disallow: /login
+Disallow: /register
+Disallow: /_next/
+Disallow: /*.json$
+
 Sitemap: https://voidstarmc.vercel.app/sitemap.xml
+Host: https://voidstarmc.vercel.app

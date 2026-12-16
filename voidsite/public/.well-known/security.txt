@@ -1,5 +1,9 @@
+Contact: mailto:admin@voidstarmc.ir
 Contact: https://voidstarmc.vercel.app/panel/tickets
-Expires: 2027-01-01T00:00:00.000Z
+Expires: 2027-12-31T23:59:59.000Z
+Encryption: https://voidstarmc.vercel.app/.well-known/pgp-key.txt
+Acknowledgments: https://voidstarmc.vercel.app/.well-known/acknowledgments.txt
 Preferred-Languages: fa, en
 Canonical: https://voidstarmc.vercel.app/.well-known/security.txt
-Policy: https://voidstarmc.vercel.app/panel/tickets
+Policy: https://voidstarmc.vercel.app/.well-known/policy.txt
+Hiring: https://voidstarmc.vercel.app/panel
