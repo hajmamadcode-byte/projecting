@@ -1,30 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const NONCE_LENGTH = 32;
-
-function generateNonce(): string {
-  const bytes = new Uint8Array(NONCE_LENGTH);
-  crypto.getRandomValues(bytes);
-  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
-}
-
-const CSP_DIRECTIVES = [
-  "default-src 'self'",
-  "script-src 'self' 'nonce-{NONCE}' 'strict-dynamic'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https:",
-  "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https: wss:",
-  "frame-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'self'",
-  "manifest-src 'self'",
-  "worker-src 'self' blob:",
-].join("; ");
-
-// Only standardized Permissions-Policy features (widely supported)
 const PERMISSIONS_POLICY = [
   "accelerometer=()",
   "autoplay=()",
@@ -54,34 +29,44 @@ const PERMISSIONS_POLICY = [
   "xr-spatial-tracking=()",
 ].join(", ");
 
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
+  "style-src 'self' 'unsafe-inline' https:",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data: https:",
+  "connect-src 'self' https: wss:",
+  "frame-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  "manifest-src 'self'",
+  "worker-src 'self' blob:",
+].join("; ");
+
 const SECURITY_HEADERS: [string, string][] = [
   ["X-Content-Type-Options", "nosniff"],
   ["Referrer-Policy", "strict-origin-when-cross-origin"],
   ["X-DNS-Prefetch-Control", "off"],
   ["Cross-Origin-Opener-Policy", "same-origin"],
   ["Cross-Origin-Resource-Policy", "same-origin"],
-  // COEP removed to allow external images (hero background from 4kwallpapers.com)
   ["Permissions-Policy", PERMISSIONS_POLICY],
   ["X-Frame-Options", "SAMEORIGIN"],
   ["X-Permitted-Cross-Domain-Policies", "none"],
   ["Expect-CT", "max-age=86400, enforce"],
 ];
 
-function applyHeaders(res: NextResponse, nonce: string) {
+function applyHeaders(res: NextResponse) {
   for (const [k, v] of SECURITY_HEADERS) res.headers.set(k, v);
-  const csp = CSP_DIRECTIVES.replace("{NONCE}", nonce);
-  res.headers.set("Content-Security-Policy", csp);
-  res.headers.set("Content-Security-Policy-Report-Only", csp + "; report-uri /api/csp-report");
+  res.headers.set("Content-Security-Policy", CSP);
+  res.headers.set("Content-Security-Policy-Report-Only", CSP + "; report-uri /api/csp-report");
   res.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
 }
 
-export function middleware(request: NextRequest) {
-  const nonce = generateNonce();
+export function middleware(_request: NextRequest) {
   const response = NextResponse.next();
-  
-  response.headers.set("x-nonce", nonce);
-  applyHeaders(response, nonce);
-  
+  applyHeaders(response);
   return response;
 }
 
