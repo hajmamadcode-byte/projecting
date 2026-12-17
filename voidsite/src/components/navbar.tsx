@@ -16,6 +16,7 @@ import {
   MenuIcon,
   CloseIcon,
 } from "@/components/icons";
+import { Logo } from "@/components/logo";
 
 type PublicUser = { username: string; role: string } | null;
 
@@ -63,6 +64,7 @@ export function Navbar() {
         )}
       >
         <Link href="/" className="flex items-center gap-2">
+          <Logo width={32} height={32} className="drop-shadow-sm" />
           <span className="leading-tight">
             <span className="block text-base font-extrabold tracking-tight">
               وید استار<span className="text-gradient"> امسی</span>

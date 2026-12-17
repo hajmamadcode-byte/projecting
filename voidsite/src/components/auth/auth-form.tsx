@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { SpinnerIcon, CheckIcon } from "@/components/icons";
+import { Logo } from "@/components/logo";
 
 interface AuthFormProps {
   mode: "login" | "register";
@@ -56,6 +57,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     <div className="mx-auto w-full max-w-md px-4">
       <div className="glass glow-primary rounded-4xl p-7 sm:p-8">
         <div className="text-center">
+          <Logo width={56} height={56} className="drop-shadow-sm mx-auto" />
           <h1 className="mt-4 text-2xl font-black">
             {isRegister ? "ساخت حساب در وید استار" : "ورود به وید استار"}
           </h1>

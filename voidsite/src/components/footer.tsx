@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HomeIcon, ShopIcon, PanelIcon, TicketIcon } from "@/components/icons";
 import { CopyIp } from "@/components/copy-ip";
+import { Logo } from "@/components/logo";
 
 const cols = [
   {
@@ -22,6 +23,7 @@ export async function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2">
+            <Logo width={28} height={28} className="drop-shadow-sm" />
             <span className="text-lg font-extrabold">
               وید استار<span className="text-gradient"> امسی</span>
             </span>
