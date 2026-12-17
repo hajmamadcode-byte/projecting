@@ -33,21 +33,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
-  const faviconUrl = settings.favicon_url?.trim();
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl" className="dark">
-      <head>
-        {faviconUrl && (
-          <>
-            <link rel="icon" href={faviconUrl} />
-            <link rel="shortcut icon" href={faviconUrl} />
-            <link rel="apple-touch-icon" href={faviconUrl} />
-          </>
-        )}
-      </head>
       <body className={`${vazir.variable} min-h-screen overflow-x-hidden antialiased`}>
         <noscript>
           <div style={{ padding: "2rem", textAlign: "center", fontFamily: "system-ui" }}>

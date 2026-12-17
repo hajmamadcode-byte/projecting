@@ -9,8 +9,6 @@ export type SiteSettings = {
   hero_bg_url: string;
   player_count_fallback: string;
   features_json: string;
-  logo_url: string; // URL لوگوی سایت (اختیاری، پیش‌فرض /logo.svg)
-  favicon_url: string; // URL فاویکن برای تب مرورگر (اختیاری)
 };
 
 const DEFAULTS: SiteSettings = {
@@ -23,8 +21,6 @@ const DEFAULTS: SiteSettings = {
   hero_bg_url: "",
   player_count_fallback: "",
   features_json: "[]",
-  logo_url: "/logo.svg",
-  favicon_url: "",
 };
 
 /** خواندن همه تنظیمات سایت از دیتابیس */

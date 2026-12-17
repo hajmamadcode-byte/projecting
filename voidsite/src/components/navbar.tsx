@@ -16,8 +16,6 @@ import {
   MenuIcon,
   CloseIcon,
 } from "@/components/icons";
-import { Logo } from "@/components/logo";
-import { SiteSettings } from "@/lib/settings";
 
 type PublicUser = { username: string; role: string } | null;
 
@@ -28,18 +26,12 @@ const links = [
   { href: "/panel/tickets", label: "پشتیبانی و تیکت", Icon: TicketIcon },
 ];
 
-interface NavbarProps {
-  settings: SiteSettings;
-}
-
-export function Navbar({ settings }: NavbarProps) {
+export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState<PublicUser>(null);
   const [scrolled, setScrolled] = useState(false);
-
-  const logoSrc = settings?.logo_url || "/logo.svg";
 
   useEffect(() => {
     fetch("/api/profile")
@@ -71,7 +63,6 @@ export function Navbar({ settings }: NavbarProps) {
         )}
       >
         <Link href="/" className="flex items-center gap-2">
-          <Logo src={logoSrc} width={32} height={32} className="drop-shadow-sm" />
           <span className="leading-tight">
             <span className="block text-base font-extrabold tracking-tight">
               وید استار<span className="text-gradient"> امسی</span>

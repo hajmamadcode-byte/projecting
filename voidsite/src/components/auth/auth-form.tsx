@@ -6,15 +6,12 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { SpinnerIcon, CheckIcon } from "@/components/icons";
-import { Logo } from "@/components/logo";
-import { SiteSettings } from "@/lib/settings";
 
 interface AuthFormProps {
   mode: "login" | "register";
-  settings: SiteSettings;
 }
 
-export function AuthForm({ mode, settings }: AuthFormProps) {
+export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const isRegister = mode === "register";
   const [username, setUsername] = useState("");
@@ -24,8 +21,6 @@ export function AuthForm({ mode, settings }: AuthFormProps) {
   const [minecraftCode, setMinecraftCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  const logoSrc = settings?.logo_url || "/logo.svg";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -61,7 +56,6 @@ export function AuthForm({ mode, settings }: AuthFormProps) {
     <div className="mx-auto w-full max-w-md px-4">
       <div className="glass glow-primary rounded-4xl p-7 sm:p-8">
         <div className="text-center">
-          <Logo src={logoSrc} width={56} height={56} className="drop-shadow-sm mx-auto" />
           <h1 className="mt-4 text-2xl font-black">
             {isRegister ? "ساخت حساب در وید استار" : "ورود به وید استار"}
           </h1>
